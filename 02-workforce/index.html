@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batia Workforce Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: brand bar, role tabs, one working screen per role. White cards on a pale blue field; the two blues of the Grupo Batia logo, light theme only. */
+  --bg:#F5F8FD; --surface:#FFFFFF; --soft:#EEF4FC; --ink:#0B2A6B; --muted:#5A6B8C; --line:#D5E0F2;
+  --accent:#0033CC; --accent-ink:#FFFFFF; --ariah:#2F7BD9; --ariah-soft:#E6F0FC;
+  --good:#1B7A45; --good-soft:#E2F2E8; --warn:#8F5C06; --warn-soft:#FAEFD8; --crit:#B23622; --crit-soft:#FAE5E0;
+  --display:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-0.01em}
+h1{font-size:26px;font-weight:800}
+h2{font-size:17px;font-weight:700}
+h3{font-size:14px;font-weight:700}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ariah);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{height:96px;width:auto;display:block}
+@media (max-width:600px){.logo{height:84px}}
+.concept{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:#FFFFFF;text-align:center;font-size:13px;font-weight:600;letter-spacing:.02em;padding:7px 10px}
+body{padding-bottom:40px}
+.bname{font-family:var(--display);font-weight:800;font-size:17px}
+.sub{color:var(--muted);font-size:13px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap;background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+.pill.ariah{background:var(--ariah-soft);color:var(--ariah);border-color:transparent}
+.pill.ok{background:var(--good-soft);color:var(--good);border-color:transparent}
+.pill.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.pill.crit{background:var(--crit-soft);color:var(--crit);border-color:transparent}
+.intro{padding:20px 0 6px;display:grid;gap:6px}
+.intro p{color:var(--muted);max-width:68ch}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin-bottom:6px;scrollbar-width:thin;position:sticky;top:0;z-index:5;background:var(--bg)}
+.nav a{flex:none;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+.nav a.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.role{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.role .who{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.split{display:grid;gap:18px;grid-template-columns:minmax(0,380px) minmax(0,1fr);align-items:start}
+@media (max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;align-content:start;min-width:0}
+.card.flat{background:var(--soft)}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:2px;align-content:start}
+.kpi .v{font-family:var(--display);font-weight:800;font-size:24px;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--muted);font-size:13px}
+.kpi .d{font-size:12px;font-weight:600;color:var(--good)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.stack{display:grid;gap:8px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.num{font-variant-numeric:tabular-nums}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 12px;font-weight:600;font-size:14px;cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ar{background:var(--ariah);border-color:var(--ariah);color:var(--surface)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn.block{width:100%;text-align:center}
+.btn[disabled]{opacity:.5;cursor:default}
+.list{display:grid;gap:8px}
+.item{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px;background:var(--surface)}
+.item.sev-crit{border-left:4px solid var(--crit)}
+.item.sev-warn{border-left:4px solid var(--warn)}
+.item.sev-ariah{border-left:4px solid var(--ariah)}
+.item.done{opacity:.6}
+.did{background:var(--ariah-soft);color:var(--ink);border-radius:8px;padding:8px 10px;font-size:13px}
+.did b{color:var(--ariah)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.phone{width:100%;max-width:372px;margin:0 auto;border:9px solid var(--ink);border-radius:36px;background:var(--surface);overflow:hidden}
+.screen{min-height:640px;display:flex;flex-direction:column}
+.pbody{flex:1;padding:16px;display:grid;gap:12px;align-content:start}
+.ptabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--soft)}
+.ptabs button{border:0;background:none;padding:11px 4px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.ptabs button.on{color:var(--accent);box-shadow:inset 0 2px 0 var(--accent)}
+.zone{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:11px 12px;cursor:pointer}
+.zone[disabled]{opacity:.5;cursor:default}
+.zone .n{font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:5px 10px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.scene{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.check{display:grid;gap:5px;font-size:13px}
+.check div{display:flex;gap:8px;align-items:baseline}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+.dot.ok{background:var(--good)}.dot.warn{background:var(--warn)}.dot.crit{background:var(--crit)}.dot.ar{background:var(--ariah)}
+.regions{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.region{text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px;cursor:pointer;display:grid;gap:4px}
+.region.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.region b{font-size:13px}
+.region span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{position:relative;height:14px;border-radius:7px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:7px}
+.bar i.over{background:var(--crit)}
+.bar u{position:absolute;top:-2px;bottom:-2px;left:80%;width:2px;background:var(--ink)}
+.prog{height:8px;border-radius:4px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent)}
+.bubble{border-radius:12px;padding:9px 12px;font-size:14px;max-width:88%}
+.bubble.me{background:var(--accent);color:var(--accent-ink);justify-self:end}
+.bubble.ar{background:var(--ariah-soft)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.field{display:grid;gap:4px;font-size:13px}
+.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--surface);width:100%;font-size:14px}
+input.min{width:64px;border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:var(--surface);text-align:right}
+.stars{display:flex;gap:4px}
+.stars button{border:1px solid var(--line);background:var(--surface);border-radius:8px;width:38px;height:38px;font-weight:700;cursor:pointer}
+.stars button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.total{font-family:var(--display);font-weight:800;font-size:34px;font-variant-numeric:tabular-nums}
+.foot{color:var(--muted);font-size:12px;padding:22px 0 30px}
+@media (prefers-reduced-motion:no-preference){.pulse{animation:pulse 1.1s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><img class="logo" src="logo.png" alt="Grupo Batia Facility Services"><div><div class="bname">Batia Workforce</div><div class="sub">Grupo Batia · Mexico reference operation</div></div></div>
+  <div class="tags"><span class="pill">Mexico prototype since March 2023</span><span class="pill">Simulated actions</span><span class="pill">Illustrative data</span></div>
+</div></header>
+<main class="wrap">
+  <section class="intro">
+    <h1>Every service point, supervised at once</h1>
+    <p>No team of supervisors can be at every site, so absences, missed zones and turnover often surface only after the client complains. Batia Workforce is designed to watch every service point, propose the first action, and bring people in for the exceptions.</p>
+  </section>
+  <nav class="nav" id="nav" aria-label="Screens"></nav>
+  <section id="view"></section>
+  <footer class="foot">Product concept with illustrative data. Client, supplier, site and employee names are examples. Each module is a separate example: a customer name that appears in two modules does not describe the same case. Sending, ordering, signing, dispatching, approving and billing are simulated on screen; nothing is sent to a real party. Controls and data specific to Mexico are examples from the Mexico reference operation and do not represent compliance in any other country. Impact figures are model projections built on planning assumptions, not achieved results.</footer>
+</main>
+<div class="concept" role="note">Product concept · Results may vary</div>
+<script>
+(function(){
+var ROUTES=[['cleaner','Cleaner App'],['supervisor','Supervisor Console'],['live','Workforce Overview'],['machines','Robots & Sensors'],['people','People & Retention'],['client','Client Portal'],['outcome','Projected Impact']];
+var SITE='Meridiano Corporate Tower';
+var REGIONS=[['Mexico City Metro',720,2150,9,4,6],['State of Mexico',310,880,4,1,2],['Monterrey',290,820,3,1,2],['Guadalajara',260,730,3,0,1],['Bajío',240,640,2,1,1],['Puebla and Veracruz',190,520,2,0,1],['Southeast',160,420,1,1,0],['Northwest',130,340,1,0,1]];
+var FLAGS=[
+ ['Nortek Logistics Park, Building 2','Needs attention','crit','Two photo checks failed in Restrooms 2F. Supervisor visit scheduled.'],
+ ['Plaza Citlali Shopping Center, Food Court','Behind schedule','warn','The food court zone is 40 minutes behind standard time.'],
+ ['Altavista Retail, Store 214','Shift being filled','ariah','No check-in at 7:00 AM. Luz Ortega accepted the shift at 7:11 AM and arrives at 7:50 AM.']
+];
+var S={
+ log:[
+  {t:'7:20 AM',d:'ID badge missing in the check-in photo at Hotel Bahía Coral, Tower B.',a:'Asked for a retake and notified the supervisor.'},
+  {t:'7:07 AM',d:'No check-in at Altavista Retail, Store 214.',a:'Offered the shift to 3 nearby part-time employees. Luz Ortega accepted in 4 minutes, at regular rate.'},
+  {t:'Yesterday, 9:10 PM',d:'41 morning-shift employees confirmed they would be absent.',a:'Assigned 41 standby part-time employees before the shift. 0 overtime hours, 0 uncovered sites.'}
+ ],
+ op:{in:false,tab:'today',open:null,lang:'en',listen:false,report:null,timeoff:false,swap:false,chat:[],quiz:null,
+  zones:[
+   {id:1,n:'Main lobby',min:15,robot:'The lobby floor was scrubbed by robot CC1-07 at 6:40 AM. You only do the detail work.',tasks:['Vacuum entrance mats','Wipe front desk and glass doors'],
+    inst:{en:'Vacuum the mats, wipe the front desk and the glass doors. The robot already scrubbed the floor.',es:'Aspira los tapetes y limpia la recepción y las puertas de vidrio. El robot ya lavó el piso.'},at:'7:16 AM'},
+   {id:2,n:'Restrooms, 1st floor',min:30,photo:true,supply:true,tasks:['Disinfect sinks and toilets','Refill soap and paper','Empty trash, replace liner','Mop last'],
+    inst:{en:'Disinfect sinks and toilets, refill soap and paper, empty trash, mop last.',es:'Desinfecta lavabos y sanitarios, rellena jabón y papel, vacía la basura y trapea al final.'},at:'7:55 AM'},
+   {id:3,n:'Break room',min:20,tasks:['Wipe tables and counters','Clean microwave','Empty trash and recycling'],
+    inst:{en:'Wipe tables and counters, clean the microwave, empty trash and recycling.',es:'Limpia mesas y barras, limpia el microondas y vacía basura y reciclaje.'},at:'8:16 AM'},
+   {id:4,n:'Open offices, 2nd floor',min:45,tasks:['Empty desk bins','Vacuum walkways','Wipe shared surfaces'],
+    inst:{en:'Empty desk bins, vacuum walkways, wipe shared surfaces. Do not move papers.',es:'Vacía los botes, aspira los pasillos y limpia superficies compartidas. No muevas papeles.'},at:'9:02 AM'},
+   {id:5,n:'Restrooms, 2nd floor',min:30,photo:true,failFirst:true,tasks:['Disinfect sinks and toilets','Refill soap and paper','Empty trash, replace liner','Mop last'],
+    inst:{en:'Disinfect sinks and toilets, refill soap and paper, empty trash, mop last.',es:'Desinfecta lavabos y sanitarios, rellena jabón y papel, vacía la basura y trapea al final.'},at:'9:35 AM'},
+   {id:6,n:'Conference rooms',min:20,tasks:['Wipe tables','Straighten chairs','Clean whiteboard tray','Vacuum'],
+    inst:{en:'Wipe tables, straighten chairs, clean the whiteboard tray, vacuum.',es:'Limpia las mesas, acomoda las sillas, limpia la charola del pizarrón y aspira.'},at:'9:57 AM'}
+  ]},
+ sup:{draft:null,assign:'Ana Lucía Torres',published:false,msg:'',sent:false,
+  ex:[
+   {id:'e0',sev:'warn',title:'Photo check failed, corrected during the shift',where:'Restrooms, 2nd floor · Meridiano Corporate Tower · Marisol Vega',did:'Correction steps were shown to the cleaner. She retook the photo and the simulated check passed. It waits for your verification.',act:'Verify the corrected photo',res:'Verified by the supervisor (simulated)'},
+   {id:'e1',sev:'crit',title:'Photo check failed twice',where:'Restrooms 2F · Nortek Logistics Park, Building 2 · Diego Carrillo',did:'Sent correction steps and assigned the restroom disinfection capsule.',act:'Add to my visits',res:'Added to today’s visits'},
+   {id:'e2',sev:'warn',title:'Zone 40 minutes behind',where:'Food Court · Plaza Citlali Shopping Center',did:'Drafted a change: move 2 low-priority zones to tomorrow. Needs your approval.',act:'Approve change',res:'Change approved. Team notified'},
+   {id:'e3',sev:'warn',title:'ID badge not detected at check-in',where:'Hotel Bahía Coral, Tower B · Juan Pablo Ríos',did:'Asked for a retake. The second photo still shows no ID badge.',act:'Message employee',res:'Message sent'},
+   {id:'e4',sev:'warn',title:'Equipment report: auto-scrubber not charging',where:'Sierra Clara Medical Center · photo attached',did:'Opened a work order and switched the floor tasks to the manual mop routine.',act:'Mark resolved',res:'Resolved'},
+   {id:'e5',sev:'ariah',title:'Absence covered before the shift',where:SITE+', Floors 3 to 5',did:'Assigned standby Rosa Jiménez at regular rate. No overtime.',act:'Acknowledge',res:'Acknowledged'}
+  ]},
+ live:{reg:0,asked:false,payroll:false,answer:false,
+  abs:[
+   {n:'Diego Carrillo',s:'Nortek Logistics Park, Building 2',r:78,why:'3 Thursday absences in 8 weeks; 95-minute commute; storm forecast',sb:'Rosa Jiménez (part-time, 22 h this week)'},
+   {n:'Ana Lucía Torres',s:'Plaza Citlali Shopping Center',r:71,why:'Late check-ins on the last 3 Thursdays; requested this day off',sb:'Iván Robles (part-time, 26 h this week)'},
+   {n:'Juan Pablo Ríos',s:'Hotel Bahía Coral, Tower B',r:64,why:'2 absences after double shifts; bus route change',sb:'Miriam Solís (part-time, 18 h this week)'},
+   {n:'Tomás Medina',s:'Sierra Clara Medical Center',r:58,why:'Missed the day after a holiday twice; storm forecast',sb:'Luz Ortega (part-time, 24 h this week)'}
+  ]},
+ mach:{svc:false,sent:false,
+  robots:[
+   {id:'R-07',m:'Floor robot',s:SITE,z:'Lobby and corridors',b:78,a:2140,st:'Cleaning',k:'ok'},
+   {id:'R-12',m:'Floor robot',s:'Plaza Citlali Shopping Center',z:'Food court',b:54,a:1310,st:'Stuck at the food court entrance',k:'crit',note:'Notified the nearest cleaner, Ana Lucía Torres, with the exact location.',stuck:true},
+   {id:'R-03',m:'Floor robot',s:'Sierra Clara Medical Center',z:'Main corridor',b:22,a:1880,st:'Charging; resumes at 9:20 AM',k:'warn'},
+   {id:'R-04',m:'Floor robot',s:'Nortek Logistics Park, Building 2',z:'Office block',b:91,a:960,st:'Cleaning; service predicted',k:'warn',note:'Brush motor current has risen for 6 days. Failure is likely within 2 weeks. Service is drafted for Saturday, outside cleaning hours.',pred:true}
+  ]},
+ ppl:{risk:[
+   {n:'Marcos Hernández',l:'Specialist',s:'Altavista Retail, Store 88',r:86,why:'95-minute commute after a site change; 2 late check-ins this month',fix:'Transfer to Nortek Logistics Park, 20 minutes from home, same shift',ok:false},
+   {n:'Yolanda Reyes',l:'Cleaner',s:'Hotel Bahía Coral',r:79,why:'No level progress in 9 months; pay unchanged',fix:'Enroll in the Specialist path: 2 capsules left, then an 8% raise',ok:false},
+   {n:'Samuel Ocampo',l:'Cleaner',s:'Plaza Citlali Shopping Center',r:74,why:'3 schedule-change requests denied',fix:'Move to a morning-shift opening at Sierra Clara Medical Center',ok:false},
+   {n:'Daniela Cruz',l:'Lead',s:SITE,r:68,why:'Covering 2 extra zones for 5 weeks',fix:'Rebalance the routine and open her Lead II review',ok:false}
+ ]},
+ cl:{rating:0,area:'Restrooms, 2nd floor',issue:'Out of paper towels',svc:'carpet',qty:1200,quote:null,
+  reports:[
+   {a:'Break room',i:'Spill on the floor',t:'yesterday, 2:14 PM',st:'Resolved in 15 min',k:'ok'},
+   {a:'Main lobby',i:'Glass door smudged',t:'yesterday, 11:02 AM',st:'Resolved in 18 min',k:'ok'}
+  ],
+  extras:[{n:'Post-event cleanup',q:'40 labor hours',p:360,when:'Completed last week'}]}
+};
+var SVC={carpet:['Carpet deep clean','m²',0.85,1200],floor:['Floor strip and wax','m²',1.9,400],windows:['Interior window washing','panes',1.6,180],event:['Post-event cleanup','labor hours',9,40]};
+var $=function(s){return document.querySelector(s);};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function usd(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function log(d,a){S.log.unshift({t:'Now',d:d,a:a});}
+function zone(id){return S.op.zones.filter(function(z){return z.id==id;})[0];}
+function zdone(z){return z.scanned&&(!z.photo||z.ps==='pass');}
+
+function scene(mode){
+ var fail=mode==='fail',ref=mode==='ref',low=mode==='pass';
+ var s='<svg class="scene" viewBox="0 0 320 190" role="img" aria-label="'+(ref?'Reference photo of a clean restroom counter':fail?'Photo with two problems detected':'Photo that passed the check')+'">';
+ s+='<rect width="320" height="118" fill="#DCE6E8"/><rect y="118" width="320" height="72" fill="#B9C6C9"/>';
+ s+='<rect x="60" y="14" width="150" height="62" rx="4" fill="#F3F8F9" stroke="#9FB0B4"/>';
+ s+='<rect x="40" y="92" width="190" height="16" rx="3" fill="#FFFFFF" stroke="#8FA1A6"/><rect x="48" y="108" width="174" height="34" fill="#8FA1A6"/>';
+ s+='<ellipse cx="95" cy="99" rx="22" ry="4" fill="#C9D6D9"/><ellipse cx="175" cy="99" rx="22" ry="4" fill="#C9D6D9"/>';
+ s+='<rect x="128" y="70" width="14" height="22" rx="3" fill="#FFFFFF" stroke="#6F8388"/><rect x="129" y="'+(low?87:74)+'" width="12" height="'+(low?4:17)+'" rx="2" fill="#4C9AD6"/>';
+ s+='<rect x="256" y="112" width="36" height="52" rx="4" fill="#5E7177"/><rect x="252" y="108" width="44" height="7" rx="3" fill="#44565B"/>';
+ if(fail){s+='<path d="M222 166l16-6 10 8-14 9z" fill="#FFFFFF" stroke="#8FA1A6"/><path d="M262 108c4-12 20-14 26-2z" fill="#F4F4F0" stroke="#8FA1A6"/>';
+  s+='<rect x="214" y="152" width="42" height="30" fill="none" stroke="#D7452E" stroke-width="2"/><rect x="214" y="138" width="92" height="14" fill="#D7452E"/><text x="218" y="148" font-size="9" font-family="sans-serif" fill="#fff">Debris on floor</text>';
+  s+='<rect x="248" y="92" width="52" height="26" fill="none" stroke="#D7452E" stroke-width="2"/><rect x="226" y="78" width="74" height="14" fill="#D7452E"/><text x="230" y="88" font-size="9" font-family="sans-serif" fill="#fff">Bin overfilled</text>';}
+ if(!ref){s+='<rect x="36" y="88" width="198" height="24" fill="none" stroke="#1F9A57" stroke-width="2"/><rect x="36" y="112" width="84" height="14" fill="#1F9A57"/><text x="40" y="122" font-size="9" font-family="sans-serif" fill="#fff">Counter clean</text>';}
+ if(low){s+='<rect x="122" y="64" width="26" height="32" fill="none" stroke="#C98A12" stroke-width="2"/><rect x="150" y="64" width="56" height="14" fill="#C98A12"/><text x="154" y="74" font-size="9" font-family="sans-serif" fill="#fff">Soap 15%</text>';}
+ return s+'</svg>';
+}
+function feed(n){
+ return '<div class="list">'+S.log.slice(0,n||4).map(function(e){return '<div class="item sev-ariah"><div class="row"><span class="small muted num">'+e.t+'</span><span class="pill ariah">Automatic</span></div><div class="small"><b>Detected:</b> '+e.d+'</div><div class="did"><b>Action taken:</b> '+e.a+'</div></div>';}).join('')+'</div>';
+}
+
+/* ---------- Cleaner ---------- */
+function pToday(){
+ var o=S.op,h='';
+ if(o.open){
+  var z=zone(o.open);
+  h+='<button class="btn sm" data-a="zback" style="justify-self:start">Back to routine</button>';
+  h+='<div class="row"><h2>'+z.n+'</h2><span class="pill">'+z.min+' min standard</span></div>';
+  h+='<div class="row"><div class="seg">'+[['en','English'],['es','Español']].map(function(l){return '<button data-a="lang" data-v="'+l[0]+'" class="'+(o.lang===l[0]?'on':'')+'">'+l[1]+'</button>';}).join('')+'</div><button class="btn sm" data-a="listen">'+(o.listen?'Playing audio…':'Listen')+'</button></div>';
+  h+='<p>'+z.inst[o.lang]+'</p>';
+  h+='<div class="check">'+z.tasks.map(function(t){return '<div><span class="dot '+(z.scanned?'ok':'')+'" style="'+(z.scanned?'':'border:1px solid var(--muted)')+'"></span>'+t+'</div>';}).join('')+'</div>';
+  if(z.robot){h+='<div class="did"><b>Robot:</b> '+z.robot+'</div>';}
+  if(z.photo&&!z.scanned){h+='<div class="stack"><span class="small muted">How it should look</span>'+scene('ref')+'</div>';}
+  if(!z.scanned){h+='<button class="btn pri block" data-a="scan" data-id="'+z.id+'">Scan zone code when finished</button>';}
+  else if(z.photo&&z.ps!=='pass'){
+   if(!z.ps){h+='<div class="did"><b>Photo requested:</b> sinks, dispensers, floor and trash bin. Live camera only. Time, location and zone code are attached.</div><button class="btn ar block" data-a="photo" data-id="'+z.id+'">Take photo</button>';}
+   else if(z.ps==='run'){h+='<div class="did pulse"><b>Checking the photo…</b></div>';}
+   else{h+=scene('fail')+'<div class="check"><div><span class="dot crit"></span>Paper debris on the floor near the bin</div><div><span class="dot crit"></span>Trash bin overfilled; liner not replaced</div><div><span class="dot ok"></span>Counter and sinks clean</div></div>';
+    h+=(z.ps==='appeal'?'<div class="did"><b>Appeal sent.</b> Your supervisor will review the photo.</div>':'');
+    h+='<div class="row"><button class="btn ar" data-a="photo" data-id="'+z.id+'">Fix and retake</button>'+(z.ps==='appeal'?'':'<button class="btn" data-a="appeal" data-id="'+z.id+'">Appeal</button>')+'</div>';}
+  }
+  if(zdone(z)){
+   if(z.photo){h+=scene(z.supply?'pass':'passfull')+'<div class="check"><div><span class="dot ok"></span>Floor clear</div><div><span class="dot ok"></span>Trash emptied, liner replaced</div><div><span class="dot ok"></span>Counter, sinks and mirror clean</div>'+(z.supply?'<div><span class="dot warn"></span>Soap dispenser at 15%</div>':'<div><span class="dot ok"></span>Soap and paper stocked</div>')+'</div>';
+    if(z.supply){h+='<div class="did"><b>Action taken:</b> added a soap refill to your route and sent the reorder to Supplies &amp; Inventory.</div>';}}
+   h+='<span class="pill ok" style="justify-self:start">Zone complete · '+z.at+'</span>';
+  }
+  return h;
+ }
+ h+='<div><h2>Good morning, Marisol</h2><p class="small muted">'+SITE+', Floors 1 and 2 · 7:00 AM to 3:00 PM</p></div>';
+ if(!o.in){h+='<div class="card flat"><p class="small">Check in when you arrive. The app confirms your location, uniform and ID badge from one photo.</p><button class="btn pri block" data-a="checkin">Check in</button></div>';}
+ else{h+='<div class="card flat"><div class="check"><div><span class="dot ok"></span>Checked in at 6:58 AM</div><div><span class="dot ok"></span>Inside the site geofence</div><div><span class="dot ok"></span>Uniform and ID badge detected</div></div></div>';}
+ var done=o.zones.filter(zdone).length;
+ h+='<div class="row"><h3>Today’s routine</h3><span class="small muted num">'+done+' of '+o.zones.length+' zones</span></div><div class="prog"><i style="width:'+(done/o.zones.length*100)+'%"></i></div>';
+ h+='<div class="list">'+o.zones.map(function(z){
+  var st=zdone(z)?'<span class="pill ok">Done '+z.at+'</span>':(z.scanned&&z.photo?'<span class="pill ariah">Photo needed</span>':'<span class="pill">'+z.min+' min</span>');
+  return '<button class="zone" data-a="zopen" data-id="'+z.id+'"'+(o.in?'':' disabled')+'><span class="n">'+z.n+'</span>'+st+'</button>';}).join('')+'</div>';
+ if(o.report==='pick'){h+='<div class="card flat"><h3>What is stopping you?</h3><div class="chips">'+['Broken equipment','Missing supplies','Safety hazard'].map(function(r){return '<button class="btn sm" data-a="rsend" data-v="'+r+'">'+r+'</button>';}).join('')+'</div></div>';}
+ else if(o.report){h+='<div class="did"><b>Report sent with photo:</b> '+o.report+'. Your supervisor has it now.</div>';}
+ else{h+='<button class="btn block" data-a="rpick"'+(o.in?'':' disabled')+'>Report a problem</button>';}
+ return h;
+}
+function pTraining(){
+ var o=S.op,h='<div><h2>Training</h2><p class="small muted">3-minute capsules, assigned automatically</p></div>';
+ h+='<div class="card flat"><div class="row"><h3>Restroom disinfection: dwell time</h3><span class="pill">3 min</span></div><p class="small"><b>Why you got this:</b> a restroom photo check failed at your site yesterday.</p>';
+ if(o.quiz==='ok'){h+='<span class="pill ok" style="justify-self:start">Capsule complete</span>';}
+ else{h+='<p class="small">How long must disinfectant stay wet on the surface before you wipe it?</p><div class="stack">'+[['a','Wipe it right away'],['ok','As long as the product label says'],['c','Until it smells clean']].map(function(q){return '<button class="btn sm" style="text-align:left" data-a="quiz" data-v="'+q[0]+'">'+q[1]+'</button>';}).join('')+'</div>'+(o.quiz?'<p class="small" style="color:var(--crit)">Not quite. Check the label: the surface must stay wet for the full dwell time.</p>':'');}
+ h+='</div>';
+ var c=o.quiz==='ok'?3:2;
+ h+='<div class="card"><div class="row"><h3>Your level: Cleaner</h3><span class="small">Next: Specialist, 8% raise</span></div><div class="prog"><i style="width:'+(c/3*100)+'%"></i></div><p class="small">'+c+' of 3 certifications for <b>Specialist</b>.</p>'+(c===3?'<div class="did"><b>Action taken:</b> requested your Specialist review. Your supervisor approves the raise.</div>':'')+'<p class="small muted">Path: Cleaner, Specialist, Lead, Supervisor.</p></div>';
+ return h;
+}
+function pMe(){
+ var o=S.op,h='<div><h2>Marisol Vega</h2><p class="small muted">Cleaner · '+SITE+'</p></div>';
+ h+='<div class="card"><h3>Verified hours this week</h3><div class="tbl"><table><tr><td>Monday</td><td class="r">8.0 h</td></tr><tr><td>Tuesday</td><td class="r">'+(o.in?'In progress':'Not started')+'</td></tr><tr><td>Last week</td><td class="r">48.0 h</td></tr></table></div><p class="small muted">Hours come from your check-in and zone scans. These are the hours sent to payroll.</p></div>';
+ h+='<div class="card"><h3>Schedule</h3>'+(o.timeoff?'<div class="did"><b>Request sent for Friday.</b> Coverage found: Iván Robles. Waiting for supervisor approval.</div>':'<button class="btn block" data-a="timeoff">Request a day off</button>')+(o.swap?'<div class="did"><b>Swap offered</b> to 3 certified coworkers. You will get a message when one accepts.</div>':'<button class="btn block" data-a="swap">Swap a shift</button>')+'</div>';
+ h+='<div class="card flat"><h3>Onboarding</h3><div class="check"><div><span class="dot ok"></span>Documents signed on your phone</div><div><span class="dot ok"></span>Starter training complete</div><div><span class="dot ok"></span>First shift 22 hours after applying</div></div></div>';
+ return h;
+}
+function pAsk(){
+ var o=S.op,h='<div><h2>Assistant</h2><p class="small muted">HR answers at any hour</p></div><div class="stack">';
+ h+='<div class="bubble ar">Hi Marisol. Ask me about pay, time off, or documents.</div>';
+ o.chat.forEach(function(m){h+='<div class="bubble '+(m.me?'me':'ar')+'">'+m.t+'</div>';});
+ h+='</div><div class="chips">'+[['pay','When is my next payday?'],['pto','How many vacation days do I have?'],['letter','I need a proof-of-employment letter']].map(function(q){return '<button class="btn sm" data-a="ask" data-v="'+q[0]+'">'+q[1]+'</button>';}).join('')+'</div>';
+ return h;
+}
+var ANS={pay:['When is my next payday?','The 15th. Your verified hours this pay period so far: 86.5.'],pto:['How many vacation days do I have?','You have 6 vacation days available.'],letter:['I need a proof-of-employment letter','Done. Your letter is in Me, under Documents. HR received a copy.']};
+function vOperator(){
+ var o=S.op,body={today:pToday,training:pTraining,me:pMe,ask:pAsk}[o.tab]();
+ var h='<div class="role"><h2>Cleaner App</h2><span class="who">Marisol Vega, Cleaner · on her own phone</span></div><div class="split"><div class="phone"><div class="screen"><div class="pbody">'+body+'</div><div class="ptabs">'+[['today','Today'],['training','Training'],['me','Me'],['ask','Assistant']].map(function(t){return '<button data-a="ptab" data-v="'+t[0]+'" class="'+(o.tab===t[0]?'on':'')+'">'+t[1]+'</button>';}).join('')+'</div></div></div>';
+ h+='<div class="grid"><div class="card"><h2>What to try</h2><div class="check"><div><span class="dot ar"></span>Check in, then open Restrooms, 1st floor. Scan the zone and take the photo: the system passes it and catches the soap running low.</div><div><span class="dot ar"></span>Do the same in Restrooms, 2nd floor: the first photo fails, with the reason. Fix and retake, or appeal.</div><div><span class="dot ar"></span>Switch the instructions between English and Spanish.</div><div><span class="dot ar"></span>Report a problem, finish the training capsule, ask the assistant about pay.</div></div><p class="small muted">Everything done here appears in the Supervisor Console and the Client Portal.</p></div>';
+ h+='<div class="card"><div class="row"><h2>Model projection for this tool</h2><span class="pill">Planning assumptions · not achieved</span></div><div class="check"><div><span class="dot ok"></span>Photo checks on every shift replace most routine site visits: $64K per month.</div><div><span class="dot ok"></span>Problems fixed during the shift cut client penalties: $24K per month.</div></div></div>';
+ h+='<div class="card"><h2>Automatic actions</h2>'+feed(3)+'</div><p class="small muted">Photo analysis is simulated in this demonstration.</p></div></div>';
+ return h;
+}
+
+/* ---------- Supervisor ---------- */
+var DRAFT=[['Reception and lobby','Mats, floor, desk, glass','Nightly',20],['Open offices','Bins, walkways, shared surfaces','Nightly',55],['Restrooms (4)','Disinfect, refill, trash, mop','Nightly',50],['Break rooms (2)','Tables, counters, appliances','Nightly',25],['Conference rooms','Tables, chairs, whiteboards','Nightly',20],['Stairwells','Dust mop, spot mop','3 per week',30],['High dusting','Vents, ledges, light fixtures','Weekly',40]];
+function vSupervisor(){
+ var s=S.sup,open=s.ex.filter(function(e){return !e.done;}).length;
+ var h='<div class="role"><h2>Supervisor Console</h2><span class="who">Carla Mendoza, Field Supervisor · 14 sites, 38 employees</span></div><div class="grid g2">';
+ h+='<div class="card"><div class="row"><h2>Exceptions</h2><span class="pill '+(open?'warn':'ok')+'">'+open+' open</span></div><p class="small muted">Ordered by urgency. Everything else is running to standard.</p><div class="list">'+s.ex.map(function(e){return '<div class="item sev-'+e.sev+(e.done?' done':'')+'"><div><b>'+e.title+'</b><div class="small muted">'+e.where+'</div></div><div class="did"><b>Action taken:</b> '+e.did+'</div>'+(e.done?'<span class="pill ok" style="justify-self:start">'+e.res+'</span>':'<div class="row" style="justify-content:flex-start"><button class="btn sm pri" data-a="exdo" data-id="'+e.id+'">'+e.act+'</button><button class="btn sm" data-a="exre" data-id="'+e.id+'">Reassign</button></div>')+'</div>';}).join('')+'</div></div>';
+ h+='<div class="grid">';
+ h+='<div class="card"><h2>Today’s visits</h2><p class="small muted">2 of your 14 sites need you in person. The order is set by urgency and drive time.</p><div class="tbl"><table><tr><th>Order</th><th>Site</th><th>Reason</th></tr><tr><td>1</td><td>Nortek Logistics Park, Building 2</td><td>Repeated photo failures</td></tr><tr><td>2</td><td>Sierra Clara Medical Center</td><td>Equipment out of service</td></tr></table></div></div>';
+ h+='<div class="card"><h2>Message your team</h2><div class="field"><label for="tmsg">Write once. It reaches every employee on your sites.</label><textarea id="tmsg" rows="2" data-i="msg" placeholder="Storm warning tomorrow. Leave early and confirm your shift tonight.">'+esc(s.msg)+'</textarea></div>'+(s.sent?'<div class="did"><b>Delivered in this demo</b> to 38 employees. 31 have read it.</div>':'<button class="btn pri" data-a="msgsend" style="justify-self:start">Send to 38 employees</button>')+'</div>';
+ h+='<div class="card"><div class="row"><h2>Model projection for this tool</h2><span class="pill">Planning assumptions · not achieved</span></div><p class="small">A supervisor who sees only exceptions covers 14 sites instead of 9. Across 2,300 sites, that is 165 supervisors where 256 would be needed: hiring avoided, shown as capacity and not as cash.</p></div>';
+ h+='</div></div>';
+ h+='<div class="card" style="margin-top:14px"><div class="row"><h2>Routine builder</h2><span class="pill">New site: '+SITE+', Floors 9 to 12</span></div>';
+ if(!s.draft){h+='<p class="small muted">Contract scope on file: 3,500 m², 5 nights per week, 4 restrooms, 2 break rooms.</p><button class="btn ar" data-a="draft" style="justify-self:start">Draft routine automatically</button>';}
+ else{
+  var tot=s.draft.reduce(function(a,z){return a+(+z.m||0);},0);
+  h+='<div class="did"><b>Action taken:</b> drafted 7 zones from the contract scope, with tasks, frequency and standard minutes. Adjust anything before you publish.</div><div class="tbl"><table><tr><th>Zone</th><th>Tasks</th><th>Frequency</th><th class="r">Minutes</th></tr>'+s.draft.map(function(z,i){return '<tr><td>'+z.n+'</td><td class="small">'+z.t+'</td><td>'+z.f+'</td><td class="r"><input class="min" id="zm'+i+'" type="number" min="5" max="120" value="'+z.m+'" data-i="zmin" data-idx="'+i+'" aria-label="Minutes for '+z.n+'"'+(s.published?' disabled':'')+'></td></tr>';}).join('')+'</table></div>';
+  h+='<div class="row"><div class="field" style="min-width:220px"><label for="asg">Assign to</label><select id="asg" data-i="assign"'+(s.published?' disabled':'')+'>'+['Ana Lucía Torres','Iván Robles','Miriam Solís'].map(function(n){return '<option'+(s.assign===n?' selected':'')+'>'+n+'</option>';}).join('')+'</select></div>'+(s.published?'<span class="pill ok">Published: '+tot+' minutes per night · '+s.assign+' · 7 zone codes generated</span>':'<button class="btn pri" data-a="publish">Publish routine</button>')+'</div>';
+ }
+ return h+'</div>';
+}
+
+/* ---------- Live ---------- */
+function vLive(){
+ var l=S.live,rg=REGIONS[l.reg],h='<div class="role"><h2>Workforce Overview</h2><span class="who">Regina Castañeda, Operations Director · desktop · 8:42 AM</span></div>';
+ h+='<div class="grid g4">'+[['4,222 of 4,236','Morning shift checked in',''],['41','Absences covered automatically','0 overtime hours used'],['14','Shifts being filled now',''],['94%','Photo checks passed first time','2,960 checks so far today'],['2,253','Sites on track, of 2,300','']].map(function(k){return '<div class="kpi"><span class="v">'+k[0]+'</span><span class="l">'+k[1]+'</span>'+(k[2]?'<span class="d">'+k[2]+'</span>':'')+'</div>';}).join('')+'</div>';
+ h+='<p class="small muted" style="margin-top:10px">Check-ins, photo checks, sensor readings and absence forecasts on this screen are simulated for the concept.</p><div class="grid g2" style="margin-top:14px"><div class="card"><div class="row"><h2>Sites by region</h2><span class="small muted">Select a region</span></div><div class="regions">'+REGIONS.map(function(r,i){var ex=r[3]+r[4]+r[5];return '<button class="region'+(i===l.reg?' sel':'')+'" data-a="region" data-id="'+i+'"><b>'+r[0]+'</b><span>'+r[1]+' sites · '+r[2].toLocaleString('en-US')+' employees</span><span class="pill '+(r[4]?'crit':'warn')+'" style="justify-self:start">'+ex+' exceptions</span></button>';}).join('')+'</div>';
+ h+='<div class="item"><div class="row"><b>'+rg[0]+'</b><span class="small muted num">'+(rg[1]-rg[3]-rg[4]-rg[5])+' of '+rg[1]+' sites on track</span></div><div class="chips"><span class="pill warn">'+rg[3]+' behind</span><span class="pill crit">'+rg[4]+' need attention</span><span class="pill ariah">'+rg[5]+' shifts being filled</span></div>'+(l.reg===0?'<div class="list">'+FLAGS.map(function(f){return '<div class="item"><div class="row"><b class="small">'+f[0]+'</b><span class="pill '+f[2]+'">'+f[1]+'</span></div><div class="did"><b>System:</b> '+f[3]+'</div></div>';}).join('')+'</div>':'<p class="small muted">Each exception is being handled, and the system has notified the supervisor in charge.</p>')+'</div></div>';
+ h+='<div class="card"><div class="row"><h2>Predicted absences, tomorrow</h2><span class="pill ariah">Simulated forecast</span></div><p class="small muted">Showing 4 of 46 employees flagged for tomorrow.</p><div class="list">'+l.abs.map(function(a,i){var stt=!l.asked?'<span class="pill">Not asked yet</span>':(i===0?'<span class="pill crit">Confirmed absent</span>':'<span class="pill ok">Confirmed attending</span>');return '<div class="item"><div class="row"><b>'+a.n+'</b><span class="pill '+(a.r>=70?'crit':'warn')+' num">'+a.r+'% risk</span></div><div class="small muted">'+a.s+'</div><div class="small">'+a.why+'</div><div class="row"><span class="small">Standby: '+a.sb+'</span>'+stt+'</div>'+(l.asked&&i===0?'<div class="did"><b>Action taken:</b> a standby at regular rate is proposed for the supervisor to confirm.</div>':'')+'</div>';}).join('')+'</div>'+(l.asked?'':'<button class="btn ar" data-a="askall" style="justify-self:start">Ask them to confirm by message</button>')+'</div></div>';
+ var bars=[['Nortek Logistics Park, Building 2',2900,3260],['Plaza Citlali Shopping Center',2400,2610],['Hotel Bahía Coral, Tower B',2650,2790],[SITE,3100,3040],['Sierra Clara Medical Center',4200,4130],['Altavista Retail, Store 214',310,302]];
+ h+='<div class="grid g2" style="margin-top:14px"><div class="card"><h2>Labor cost against budget, week to date</h2><p class="small muted">The black line is the budget for each site. Amounts in US dollars.</p><div class="stack">'+bars.map(function(b){var d=b[2]-b[1];return '<div class="stack" style="gap:4px"><div class="row small"><span>'+b[0]+'</span><span class="num" style="color:var(--'+(d>0?'crit':'good')+')">'+usd(b[2])+' ('+(d>0?'+':'−')+usd(Math.abs(d))+')</span></div><div class="bar"><i class="'+(d>0?'over':'')+'" style="width:'+(b[2]/b[1]*80)+'%"></i><u></u></div></div>';}).join('')+'</div><div class="row" style="justify-content:flex-start"><button class="btn sm" data-a="answer">Ask the assistant: Which sites went over budget this week?</button></div>'+(l.answer?'<div class="did"><b>System:</b> 37 of 2,300 sites. The three largest: Nortek Building 2 is $360 over, from two absences covered with overtime before forecasting was on. Plaza Citlali is $210 over from an unbilled event cleanup; An extra-service quote was drafted for the client. Hotel Bahía Coral Tower B is $140 over from a training shift for two new hires.</div>':'')+'</div>';
+ h+='<div class="grid"><div class="card"><h2>Payroll-ready hours</h2><div class="row"><span class="total" style="font-size:26px">58,400</span><span class="small muted">verified hours since Monday · 212 held for review</span></div><p class="small muted">Hours come from check-ins and zone scans. Nobody keys them in.</p>'+(l.payroll?'<span class="pill ok" style="justify-self:start">Approved for payroll in this demo</span>':'<button class="btn pri" data-a="payroll" style="justify-self:start">Approve verified hours</button>')+'</div><div class="card"><h2>Audit file</h2><div class="check"><div><span class="dot ok"></span>Required training current: 6,240 of 6,500 employees (96%)</div><div><span class="dot ok"></span>Employee documents complete: 6,500 of 6,500</div><div><span class="dot warn"></span>Safety incidents open: 7, each with photo and report</div></div></div>';
+ h+='<div class="card"><div class="row"><h2>Model projection for this tool</h2><span class="pill">Planning assumptions · not achieved</span></div><p class="small">Absences predicted and covered at regular rate cut overtime by 18%: $49K per month.</p></div></div></div>';
+ h+='<div class="card" style="margin-top:14px"><h2>Automatic actions</h2>'+feed(5)+'</div>';
+ return h;
+}
+
+/* ---------- People ---------- */
+function vPeople(){
+ var h='<div class="role"><h2>People &amp; Retention</h2><span class="who">Regina Castañeda, Operations Director · desktop</span></div>';
+ h+='<div class="row" style="margin-bottom:10px"><span class="pill">Targets for the first 12 months of adoption</span></div>';
+ h+='<div class="grid g4">'+[['76%','Annual turnover target','From a 95% planning baseline'],['103','Separations avoided per month','At $190 per replacement'],['26 hours','Application to first shift','From 8 days'],['23,400','Training capsules per month','3 minutes each'],['40% fewer','Safety incidents','Training current, every report with photo']].map(function(k){return '<div class="kpi"><span class="v">'+k[0]+'</span><span class="l">'+k[1]+'</span><span class="d">'+k[2]+'</span></div>';}).join('')+'</div>';
+ h+='<div class="grid g2" style="margin-top:14px"><div class="card"><div class="row"><h2>Likely to leave in 30 days</h2><span class="pill ariah">Forecast</span></div><div class="list">'+S.ppl.risk.map(function(p,i){return '<div class="item"><div class="row"><b>'+p.n+'</b><span class="pill '+(p.r>=75?'crit':'warn')+' num">Risk '+p.r+'</span></div><div class="small muted">'+p.l+' · '+p.s+'</div><div class="small"><b>Signals:</b> '+p.why+'</div><div class="did"><b>Proposed action:</b> '+p.fix+'</div>'+(p.ok?'<span class="pill ok" style="justify-self:start">Approval recorded (simulated)</span>':'<button class="btn sm pri" data-a="keep" data-id="'+i+'" style="justify-self:start">Approve</button>')+'</div>';}).join('')+'</div></div>';
+ var lv=[['Cleaner',4874,'Entry level'],['Specialist',1110,'8% raise'],['Lead',351,'18% raise'],['Supervisor',165,'45% raise']];
+ h+='<div class="grid"><div class="card"><h2>Career levels</h2><p class="small muted">Each certification moves an employee toward the next level and raise.</p><div class="stack">'+lv.map(function(x){return '<div class="stack" style="gap:4px"><div class="row small"><span><b>'+x[0]+'</b> · '+x[2]+'</span><span class="num">'+x[1].toLocaleString('en-US')+'</span></div><div class="prog"><i style="width:'+(x[1]/4874*100)+'%"></i></div></div>';}).join('')+'</div></div>';
+ h+='<div class="card"><h2>Hiring, typical month</h2><div class="tbl"><table><tr><th>Step</th><th class="r">People</th></tr><tr><td>Applied from a phone</td><td class="r">690</td></tr><tr><td>Documents signed</td><td class="r">560</td></tr><tr><td>Starter training complete</td><td class="r">505</td></tr><tr><td>First shift within 24 hours</td><td class="r">455</td></tr></table></div></div>';
+ h+='<div class="card"><div class="row"><h2>Model projection for this tool</h2><span class="pill">Planning assumptions · not achieved</span></div><p class="small">Model projection: turnover down 20% is $20K per month, and fewer incidents lower the workplace-risk premium by $8K per month (IMSS, a Mexico example). Together: $28K per month.</p></div></div></div>';
+ return h;
+}
+
+/* ---------- Client ---------- */
+function vClient(){
+ var c=S.cl,sv=SVC[c.svc],h='<div class="role"><h2>Client Portal</h2><span class="who">Andrés Villaseñor, Facility Manager · '+SITE+'</span></div><div class="grid g2">';
+ var any=S.op.zones.some(zdone);
+ h+='<div class="card"><div class="row"><h2>Proof of service, today</h2><span class="pill">Simulated feed</span></div><div class="tbl"><table><tr><th>Zone</th><th>Status</th></tr>'+S.op.zones.map(function(z){return '<tr><td>'+z.n+'</td><td>'+(zdone(z)?'<span class="pill ok">Completed '+z.at+'</span> <span class="small muted">Marisol V.'+(z.photo?' · photo verified':'')+'</span>':'<span class="pill">Scheduled</span>')+'</td></tr>';}).join('')+'</table></div>'+(any?'':'<p class="small muted">Complete zones in the Cleaner App to see them appear here.</p>')+'</div>';
+ h+='<div class="card"><h2>Reports from the building</h2><p class="small muted">Anyone can scan the code posted in an area and report a problem. It reaches the cleaner on shift at once.</p><div class="list">'+c.reports.map(function(r){return '<div class="item"><div class="row"><b>'+r.a+'</b><span class="pill '+r.k+'">'+r.st+'</span></div><div class="small muted">'+r.i+' · reported '+r.t+'</div></div>';}).join('')+'</div><div class="row"><div class="field" style="flex:1;min-width:140px"><label for="rarea">Area</label><select id="rarea" data-i="area">'+S.op.zones.map(function(z){return '<option'+(c.area===z.n?' selected':'')+'>'+z.n+'</option>';}).join('')+'</select></div><div class="field" style="flex:1;min-width:140px"><label for="rissue">Problem</label><select id="rissue" data-i="issue">'+['Out of paper towels','Spill on the floor','Trash overflowing','Soap dispenser empty'].map(function(n){return '<option'+(c.issue===n?' selected':'')+'>'+n+'</option>';}).join('')+'</select></div></div><button class="btn pri" data-a="creport" style="justify-self:start">Simulate a scan and report</button></div>';
+ h+='<div class="card"><h2>Request an extra service</h2><div class="row"><div class="field" style="flex:2;min-width:160px"><label for="svc">Service</label><select id="svc" data-i="svc">'+Object.keys(SVC).map(function(k){return '<option value="'+k+'"'+(c.svc===k?' selected':'')+'>'+SVC[k][0]+'</option>';}).join('')+'</select></div><div class="field" style="flex:1;min-width:110px"><label for="qty">'+sv[1].charAt(0).toUpperCase()+sv[1].slice(1)+'</label><input id="qty" type="number" min="1" value="'+c.qty+'" data-i="qty"></div></div>';
+ if(c.quote){h+='<div class="did"><b>Instant quote:</b> '+sv[0]+', '+Number(c.quote.q).toLocaleString('en-US')+' '+sv[1]+' at $'+sv[2].toFixed(2)+' = <b class="num">'+usd(c.quote.p)+'</b>. Earliest slot: this Saturday, with a certified crew.</div><div class="row" style="justify-content:flex-start"><button class="btn pri" data-a="capprove">Approve and schedule</button><button class="btn" data-a="cclear">Cancel</button></div>';}
+ else{h+='<button class="btn ar" data-a="cquote" style="justify-self:start">Get an instant quote</button>';}
+ h+='<div class="tbl"><table><tr><th>Approved</th><th>Size</th><th class="r">Price</th><th>When</th></tr>'+c.extras.map(function(e){return '<tr><td>'+e.n+'</td><td>'+e.q+'</td><td class="r">'+usd(e.p)+'</td><td>'+e.when+'</td></tr>';}).join('')+'</table></div></div>';
+ h+='<div class="grid"><div class="card"><h2>Monthly service report</h2><p class="small muted">Sample report, generated on the 1st of each month.</p><div class="check"><div><span class="dot ok"></span>Scheduled zones completed: 99.2%</div><div><span class="dot ok"></span>Photo checks passed: 96%</div><div><span class="dot ok"></span>Average response to building reports: 14 minutes</div><div><span class="dot ok"></span>Shifts uncovered: 0</div></div></div><div class="card"><h2>Rate today’s service</h2><div class="stars">'+[1,2,3,4,5].map(function(n){return '<button data-a="rate" data-v="'+n+'" class="'+(c.rating>=n?'on':'')+'" aria-label="'+n+' of 5">'+n+'</button>';}).join('')+'</div>'+(c.rating?'<p class="small muted">Thank you. A rating of 3 or lower opens a review for the supervisor.</p>':'')+'</div><div class="card"><div class="row"><h2>Model projection for this tool</h2><span class="pill">Planning assumptions · not achieved</span></div><p class="small">Extra services requested and approved in the portal add $60K of new revenue per month.</p></div></div>';
+ return h+'</div>';
+}
+
+/* ---------- Projected impact ---------- */
+function vOutcome(){
+ var rows=[['Field supervision','Photo checks let each supervisor cover 14 sites instead of 9','165 supervisors where 256 would be needed (2,300 sites at 14 and at 9 per supervisor): 91 hires avoided at $700 each. Capacity, not cash',64],['Overtime','Absences predicted and covered at regular rate','Overtime at 9% of payroll, cut by 18%',49],['Client penalties','Missed service fixed during the shift; no uncovered shifts','$60K per month in penalties, cut by 40%',24],['Turnover','95% to 76% a year','1,235 fewer separations a year, at $190 each',20],['Robots and sensors','Robots take the large floor zones; sensors trigger refills and service','Labor hours reassigned, less downtime, fewer emergency supply runs',10],['Safety','Training current; every incident reported with photo','Lower workplace-risk premium (IMSS, a Mexico example)',8]];
+ var h='<div class="role"><h2>Projected Impact</h2><span class="who">Model projection built on planning assumptions</span></div>';
+ h+='<div class="grid g3"><div class="kpi"><span class="v">$175K</span><span class="l">Model projection: savings and avoided cost per month</span></div><div class="kpi"><span class="v">$60K</span><span class="l">Projected new revenue per month</span></div><div class="kpi"><span class="v">$2.8M</span><span class="l">Model projection per year: cost savings and new revenue combined. Not profit</span></div></div>';
+ h+='<div class="card" style="margin-top:14px"><h2>Where it comes from</h2><div class="tbl"><table><tr><th>Lever</th><th>What changes</th><th>Planning assumption</th><th class="r">Per month</th></tr>'+rows.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td class="r">$'+r[3]+'K</td></tr>';}).join('')+'<tr><td><b>Extra services</b></td><td>Clients request and approve quotes in the portal</td><td>About 3% of sites order one extra service a month</td><td class="r">$60K</td></tr></table></div><p class="small muted">Model projections at full adoption, in US dollars, based on a planning payroll of $3.0M per month ($462 per employee). Avoided supervisor hiring is capacity, not a cash saving. They are targets to be validated against Grupo Batia actuals, not results to date.</p></div>';
+ h+='<div class="grid g3" style="margin-top:14px">'+[['Detects','A check-in without a badge, a zone running late, a dispenser at 15%, an employee likely to be absent or to leave.'],['Decides','Which standby covers the shift without overtime, which capsule fits the failed photo, which sites a supervisor must visit.'],['Acts','Messages the employee, reassigns the routine, quotes the client. People approve with one tap.']].map(function(c){return '<div class="card"><span class="pill ariah" style="justify-self:start">'+c[0]+'</span><p>'+c[1]+'</p></div>';}).join('')+'</div>';
+ return h;
+}
+
+/* ---------- Machines ---------- */
+function vMachines(){
+ var m=S.mach,h='<div class="role"><h2>Robots &amp; Sensors</h2><span class="who">Regina Castañeda, Operations Director · desktop · 8:42 AM</span></div>';
+ h+='<div class="grid g4">'+[['22 of 24','Robots working now',''],['61,400 m²','Floor cleaned by robots today',''],['118 h','Labor hours reassigned today','Moved to detail and disinfection'],['310','Restroom machines connected',''],['5','Alerts open','']].map(function(k){return '<div class="kpi"><span class="v">'+k[0]+'</span><span class="l">'+k[1]+'</span>'+(k[2]?'<span class="d">'+k[2]+'</span>':'')+'</div>';}).join('')+'</div>';
+ h+='<div class="grid g2" style="margin-top:14px"><div class="card"><div class="row"><h2>Robot fleet</h2><span class="small muted">Showing 4 of 24</span></div><div class="list">'+m.robots.map(function(r){
+  var extra='';
+  if(r.stuck){extra='<div class="did"><b>Action taken:</b> '+r.note+'</div>'+(r.cleared?'<span class="pill ok" style="justify-self:start">Path cleared. Cleaning resumed (simulated)</span>':'<button class="btn sm pri" data-a="rclear" style="justify-self:start">Cleaner confirms: path cleared</button>');}
+  if(r.pred){extra='<div class="did"><b>Predicted:</b> '+r.note+'</div>'+(m.svc?'<span class="pill ok" style="justify-self:start">Service approval recorded (simulated)</span>':'<button class="btn sm pri" data-a="rsvc" style="justify-self:start">Approve service</button>');}
+  var k=r.stuck&&r.cleared?'ok':r.k,st=r.stuck&&r.cleared?'Cleaning':r.st;
+  return '<div class="item'+(k==='crit'?' sev-crit':'')+'"><div class="row"><b>'+r.id+' · '+r.m+'</b><span class="pill '+k+'">'+st+'</span></div><div class="small muted num">'+r.s+' · '+r.z+' · battery '+r.b+'% · '+r.a.toLocaleString('en-US')+' m² today</div>'+extra+'</div>';}).join('')+'</div><p class="small muted">Robots are third-party equipment. Fleet labels are generic and readings are simulated.</p></div>';
+ h+='<div class="grid"><div class="card"><h2>One team: people and robots</h2><p class="small muted">'+SITE+', today’s routine</p><div class="tbl"><table><tr><th>Zone</th><th>Done by</th></tr><tr><td>Lobby floor</td><td><span class="pill ariah">Robot R-07</span></td></tr><tr><td>Corridors, floors 1 and 2</td><td><span class="pill ariah">Robot R-07</span></td></tr><tr><td>Lobby detail, restrooms, break room</td><td>Marisol Vega</td></tr><tr><td>Offices and conference rooms</td><td>Marisol Vega</td></tr></table></div><p class="small">The robot frees 2.5 hours of her shift. Those hours go to high-touch disinfection, which the client rates.</p></div>';
+ h+='<div class="card"><h2>Restroom machines</h2><div class="list"><div class="item"><div class="row"><b>Restrooms, 2nd floor</b><span class="pill warn num">214 uses since last cleaning</span></div><div class="small muted">Cleaning threshold: 200 uses</div>'+(m.sent?'<span class="pill ok" style="justify-self:start">Moved to the top of Marisol’s route</span>':'<div class="did"><b>Action taken:</b> queued as the next zone on Marisol’s route.</div><button class="btn sm pri" data-a="msend" style="justify-self:start">Send her there now</button>')+'</div><div class="item"><div class="row"><b>Restrooms, 1st floor</b><span class="pill warn">Soap at 15%</span></div><div class="did"><b>Action taken:</b> refill added to the route; a reorder is drafted for approval.</div></div><div class="item"><div class="row"><b>Restrooms, 3rd floor</b><span class="pill ok">Paper 60% · soap 72%</span></div><div class="small muted num">88 uses since last cleaning</div></div></div></div></div></div>';
+ h+='<div class="grid g2" style="margin-top:14px"><div class="card"><h2>Where the next robot pays for itself</h2><p class="small muted">Recommended from floor area, hours on floor tasks and labor cost per site.</p><div class="tbl"><table><tr><th>Site</th><th class="r">Hard floor</th><th class="r">Payback</th><th>Verdict</th></tr><tr><td>Sierra Clara Medical Center</td><td class="r">9,800 m²</td><td class="r">14 months</td><td><span class="pill ok">Recommended</span></td></tr><tr><td>Plaza Citlali Shopping Center</td><td class="r">7,200 m²</td><td class="r">17 months</td><td><span class="pill ok">Recommended</span></td></tr><tr><td>Hotel Bahía Coral, Tower B</td><td class="r">2,900 m²</td><td class="r">31 months</td><td><span class="pill warn">Wait</span></td></tr><tr><td>Altavista Retail, Store 214</td><td class="r">180 m²</td><td class="r">No payback</td><td><span class="pill">Not a fit</span></td></tr></table></div></div><div class="card"><div class="row"><h2>Model projection for this tool</h2><span class="pill">Planning assumptions · not achieved</span></div><p class="small">Robots on large floors, service before failure and refills triggered by sensors: $10K per month.</p><p class="small muted">Robot and sensor readings are simulated in this demonstration.</p></div></div>';
+ return h;
+}
+var VIEWS={cleaner:vOperator,supervisor:vSupervisor,live:vLive,machines:vMachines,people:vPeople,client:vClient,outcome:vOutcome};
+function route(){var r=(location.hash||'').replace('#','');return VIEWS[r]?r:'cleaner';}
+function render(){
+ var r=route();
+ $('#nav').innerHTML=ROUTES.map(function(x){return '<a href="#'+x[0]+'" class="'+(x[0]===r?'on':'')+'"'+(x[0]===r?' aria-current="page"':'')+'>'+x[1]+'</a>';}).join('');
+ $('#view').innerHTML=VIEWS[r]();
+}
+var A={
+ ptab:function(d){S.op.tab=d.v;},
+ checkin:function(){S.op.in=true;},
+ zopen:function(d){S.op.open=+d.id;S.op.listen=false;},
+ zback:function(){S.op.open=null;},
+ lang:function(d){S.op.lang=d.v;S.op.listen=false;},
+ listen:function(){S.op.listen=!S.op.listen;},
+ scan:function(d){zone(d.id).scanned=true;},
+ photo:function(d){var z=zone(d.id);z.ps='run';setTimeout(function(){
+   if(z.failFirst&&!z.tried){z.tried=true;z.ps='fail';log('Photo check failed in '+z.n+' at '+SITE+': debris on the floor, bin overfilled.','Sent the correction to Marisol Vega and asked for a new photo.');}
+   else{z.ps='pass';if(z.supply){log('Soap dispenser at 15% in '+z.n+' at '+SITE+'.','Added a refill to the route and sent the reorder to Supplies & Inventory.');}
+    else{log('Corrected photo passed in '+z.n+' at '+SITE+'.','Closed the issue. No supervisor action needed.');}}
+   render();},1300);},
+ appeal:function(d){var z=zone(d.id);z.ps='appeal';S.sup.ex.unshift({id:'a'+z.id,sev:'warn',title:'Photo check appealed',where:z.n+' · '+SITE+' · Marisol Vega',did:'Attached the photo and the two factors that failed.',act:'Review photo',res:'Reviewed. Result upheld'});},
+ rpick:function(){S.op.report='pick';},
+ rsend:function(d){S.op.report=d.v;S.sup.ex.unshift({id:'r'+Date.now(),sev:'warn',title:'Cleaner report: '+d.v.toLowerCase(),where:SITE+' · Marisol Vega · photo attached',did:'Logged the report and checked the nearest site for a spare.',act:'Mark resolved',res:'Resolved'});},
+ quiz:function(d){S.op.quiz=d.v;},
+ timeoff:function(){S.op.timeoff=true;},
+ swap:function(){S.op.swap=true;},
+ ask:function(d){S.op.chat.push({me:1,t:ANS[d.v][0]},{t:ANS[d.v][1]});},
+ exdo:function(d){S.sup.ex.forEach(function(e){if(e.id===d.id){e.done=true;}});},
+ exre:function(d){S.sup.ex.forEach(function(e){if(e.id===d.id){e.done=true;e.res='Reassigned to Iván Robles';}});},
+ msgsend:function(){if(!S.sup.msg.trim()){S.sup.msg='Storm warning tomorrow. Leave early and confirm your shift tonight.';}S.sup.sent=true;},
+ draft:function(){S.sup.draft=DRAFT.map(function(z){return {n:z[0],t:z[1],f:z[2],m:z[3]};});},
+ publish:function(){S.sup.published=true;},
+ region:function(d){S.live.reg=+d.id;},
+ askall:function(){S.live.asked=true;log('Diego Carrillo confirmed he will be absent tomorrow at Nortek Logistics Park, Building 2.','Activated standby Rosa Jiménez at regular rate, 22 hours before the shift.');},
+ payroll:function(){S.live.payroll=true;},
+ rclear:function(){S.mach.robots[1].cleared=true;log('Robot R-12 was stuck at the food court entrance, Plaza Citlali Shopping Center.','Simulated: the nearest cleaner was notified and confirmed the path was clear.');},
+ rsvc:function(){S.mach.svc=true;log('Brush motor on robot CC1-04 is likely to fail within 2 weeks.','Scheduled service for Saturday, outside cleaning hours.');},
+ msend:function(){S.mach.sent=true;log('Restrooms, 2nd floor at '+SITE+' passed 200 uses.','Moved the zone to the top of Marisol Vega’s route.');},
+ answer:function(){S.live.answer=true;},
+ keep:function(d){S.ppl.risk[+d.id].ok=true;},
+ rate:function(d){S.cl.rating=+d.v;},
+ creport:function(){var c=S.cl,r={a:c.area,i:c.issue,t:'8:42 AM',st:'Sent to Marisol V.',k:'ariah'};c.reports.unshift(r);log('Building report at '+SITE+': '+c.issue.toLowerCase()+' in '+c.area+'.','Sent it to the cleaner on shift and added it to her route.');setTimeout(function(){r.st='In progress';r.k='warn';render();},2500);},
+ cquote:function(){var c=S.cl,q=Math.max(1,+c.qty||0);c.quote={q:q,p:q*SVC[c.svc][2]};},
+ cclear:function(){S.cl.quote=null;},
+ capprove:function(){var c=S.cl,sv=SVC[c.svc];c.extras.unshift({n:sv[0],q:Number(c.quote.q).toLocaleString('en-US')+' '+sv[1],p:c.quote.p,when:'Proposed for Saturday (simulated)'});log('Andrés Villaseñor approved an extra service at '+SITE+': '+sv[0]+', '+usd(c.quote.p)+'.','Simulated: a crew is proposed for Saturday and a draft charge is prepared for billing review.');c.quote=null;}
+};
+document.addEventListener('click',function(e){var t=e.target.closest('[data-a]');if(!t||t.disabled){return;}var f=A[t.dataset.a];if(f){f(t.dataset);render();}});
+document.addEventListener('input',function(e){var t=e.target,k=t.dataset&&t.dataset.i;if(!k){return;}
+ if(k==='msg'){S.sup.msg=t.value;}
+ else if(k==='zmin'){S.sup.draft[+t.dataset.idx].m=+t.value;}
+ else if(k==='qty'){S.cl.qty=t.value;S.cl.quote=null;}
+});
+document.addEventListener('change',function(e){var t=e.target,k=t.dataset&&t.dataset.i;if(!k){return;}
+ if(k==='assign'){S.sup.assign=t.value;}
+ else if(k==='area'){S.cl.area=t.value;}
+ else if(k==='issue'){S.cl.issue=t.value;}
+ else if(k==='svc'){S.cl.svc=t.value;S.cl.qty=SVC[t.value][3];S.cl.quote=null;render();}
+});
+window.addEventListener('hashchange',function(){render();window.scrollTo(0,0);});
+var _render=render;render=function(){_render();var n=document.querySelector('#nav'),a=n&&n.querySelector&&n.querySelector('a.on');if(a){n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2;}};
+render();
+})();
+</script>
+</body>
+</html>

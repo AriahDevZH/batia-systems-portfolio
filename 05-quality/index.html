@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batia Quality Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: brand bar, role tabs, one working screen per role. White cards on a pale blue field; the two blues of the Grupo Batia logo, light theme only. */
+  --bg:#F5F8FD; --surface:#FFFFFF; --soft:#EEF4FC; --ink:#0B2A6B; --muted:#5A6B8C; --line:#D5E0F2;
+  --accent:#0033CC; --accent-ink:#FFFFFF; --ariah:#2F7BD9; --ariah-soft:#E6F0FC;
+  --good:#1B7A45; --good-soft:#E2F2E8; --warn:#8F5C06; --warn-soft:#FAEFD8; --crit:#B23622; --crit-soft:#FAE5E0;
+  --display:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-0.01em}
+h1{font-size:26px;font-weight:800}
+h2{font-size:17px;font-weight:700}
+h3{font-size:14px;font-weight:700}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ariah);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{height:96px;width:auto;display:block}
+@media (max-width:600px){.logo{height:84px}}
+.concept{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:#FFFFFF;text-align:center;font-size:13px;font-weight:600;letter-spacing:.02em;padding:7px 10px}
+body{padding-bottom:40px}
+.bname{font-family:var(--display);font-weight:800;font-size:17px}
+.sub{color:var(--muted);font-size:13px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap;background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+.pill.ariah{background:var(--ariah-soft);color:var(--ariah);border-color:transparent}
+.pill.ok{background:var(--good-soft);color:var(--good);border-color:transparent}
+.pill.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.pill.crit{background:var(--crit-soft);color:var(--crit);border-color:transparent}
+.intro{padding:20px 0 6px;display:grid;gap:6px}
+.intro p{color:var(--muted);max-width:68ch}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin-bottom:6px;scrollbar-width:thin;position:sticky;top:0;z-index:5;background:var(--bg)}
+.nav a{flex:none;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+.nav a.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.role{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.role .who{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.split{display:grid;gap:18px;grid-template-columns:minmax(0,380px) minmax(0,1fr);align-items:start}
+@media (max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;align-content:start;min-width:0}
+.card.flat{background:var(--soft)}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:2px;align-content:start}
+.kpi .v{font-family:var(--display);font-weight:800;font-size:24px;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--muted);font-size:13px}
+.kpi .d{font-size:12px;font-weight:600;color:var(--good)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.stack{display:grid;gap:8px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.num{font-variant-numeric:tabular-nums}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 12px;font-weight:600;font-size:14px;cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ar{background:var(--ariah);border-color:var(--ariah);color:var(--surface)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn.block{width:100%;text-align:center}
+.btn[disabled]{opacity:.5;cursor:default}
+.list{display:grid;gap:8px}
+.item{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px;background:var(--surface)}
+.item.sev-crit{border-left:4px solid var(--crit)}
+.item.sev-warn{border-left:4px solid var(--warn)}
+.item.sev-ariah{border-left:4px solid var(--ariah)}
+.item.done{opacity:.6}
+.did{background:var(--ariah-soft);color:var(--ink);border-radius:8px;padding:8px 10px;font-size:13px}
+.did b{color:var(--ariah)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.phone{width:100%;max-width:372px;margin:0 auto;border:9px solid var(--ink);border-radius:36px;background:var(--surface);overflow:hidden}
+.screen{min-height:640px;display:flex;flex-direction:column}
+.pbody{flex:1;padding:16px;display:grid;gap:12px;align-content:start}
+.ptabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--soft)}
+.ptabs button{border:0;background:none;padding:11px 4px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.ptabs button.on{color:var(--accent);box-shadow:inset 0 2px 0 var(--accent)}
+.zone{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:11px 12px;cursor:pointer}
+.zone[disabled]{opacity:.5;cursor:default}
+.zone .n{font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:5px 10px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.scene{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.check{display:grid;gap:5px;font-size:13px}
+.check div{display:flex;gap:8px;align-items:baseline}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+.dot.ok{background:var(--good)}.dot.warn{background:var(--warn)}.dot.crit{background:var(--crit)}.dot.ar{background:var(--ariah)}
+.regions{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.region{text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px;cursor:pointer;display:grid;gap:4px}
+.region.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.region b{font-size:13px}
+.region span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{position:relative;height:14px;border-radius:7px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:7px}
+.bar i.over{background:var(--crit)}
+.bar u{position:absolute;top:-2px;bottom:-2px;left:80%;width:2px;background:var(--ink)}
+.prog{height:8px;border-radius:4px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent)}
+.bubble{border-radius:12px;padding:9px 12px;font-size:14px;max-width:88%}
+.bubble.me{background:var(--accent);color:var(--accent-ink);justify-self:end}
+.bubble.ar{background:var(--ariah-soft)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.field{display:grid;gap:4px;font-size:13px}
+.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--surface);width:100%;font-size:14px}
+input.min{width:64px;border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:var(--surface);text-align:right}
+.stars{display:flex;gap:4px}
+.stars button{border:1px solid var(--line);background:var(--surface);border-radius:8px;width:38px;height:38px;font-weight:700;cursor:pointer}
+.stars button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.total{font-family:var(--display);font-weight:800;font-size:34px;font-variant-numeric:tabular-nums}
+.foot{color:var(--muted);font-size:12px;padding:22px 0 30px}
+@media (prefers-reduced-motion:no-preference){.pulse{animation:pulse 1.1s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}}
+.letter{white-space:pre-wrap;font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px}
+input[type=range]{width:100%;accent-color:var(--accent);padding:0;border:0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><img class="logo" src="logo.png" alt="Grupo Batia Facility Services"><div><div class="bname">Batia Quality</div><div class="sub">Grupo Batia · Mexico reference operation</div></div></div>
+  <div class="tags"><span class="pill">Mexico prototype since March 2023</span><span class="pill">Simulated actions</span><span class="pill">Illustrative data</span></div>
+</div></header>
+<main class="wrap">
+  <section class="intro">
+    <h1>Know why a site fails, and fix it first</h1>
+    <p>Scoring cleanliness from a photo is no longer new. Batia Quality goes further: it finds the cause of every failure, corrects it during the shift, shares the score with the client, and turns what it sees in each building into new business.</p>
+  </section>
+  <nav class="nav" id="nav" aria-label="Screens"></nav>
+  <section id="view"></section>
+  <footer class="foot">Product concept with illustrative data. Client, supplier, site and employee names are examples. Each module is a separate example: a customer name that appears in two modules does not describe the same case. Sending, ordering, signing, dispatching, approving and billing are simulated on screen; nothing is sent to a real party. Controls and data specific to Mexico are examples from the Mexico reference operation and do not represent compliance in any other country. Impact figures are model projections built on planning assumptions, not achieved results.</footer>
+</main>
+<div class="concept" role="note">Product concept · Results may vary</div>
+<script>
+(function(){
+var ROUTES=[['map','Quality Map'],['causes','Causes'],['loop','Issue Loop'],['standard','Client Standard'],['new-business','New Business'],['impact','Projected Impact']];
+var S={risk:{},cause:0,plan:{},loop:0,rep:{},walk:false,safe:0,bench:{},score:93,q:{},acc:{}};
+var $=function(s){return document.querySelector(s);};
+function usd(n){return (n<0?'−$':'$')+Math.abs(Math.round(n)).toLocaleString('en-US');}
+function impact(t){return '<div class="card"><div class="row"><h2>Model projection for this tool</h2><span class="pill">Planning assumptions · not achieved</span></div><p class="small">'+t+'</p></div>';}
+function bars(rows,max,suf){return '<div class="stack">'+rows.map(function(r){return '<div class="stack" style="gap:4px"><div class="row small"><span>'+r[0]+'</span><span class="num"><b>'+r[1]+(suf||'%')+'</b></span></div><div class="prog"><i style="width:'+(r[1]/max*100)+'%"></i></div></div>';}).join('')+'</div>';}
+function scene(mode){
+ var fail=mode==='fail',ref=mode==='ref',low=mode==='pass';
+ var s='<svg class="scene" viewBox="0 0 320 190" role="img" aria-label="'+(ref?'Reference photo of a clean restroom counter':fail?'Photo with two problems detected':'Photo that passed the check')+'">';
+ s+='<rect width="320" height="118" fill="#DCE6E8"/><rect y="118" width="320" height="72" fill="#B9C6C9"/>';
+ s+='<rect x="60" y="14" width="150" height="62" rx="4" fill="#F3F8F9" stroke="#9FB0B4"/>';
+ s+='<rect x="40" y="92" width="190" height="16" rx="3" fill="#FFFFFF" stroke="#8FA1A6"/><rect x="48" y="108" width="174" height="34" fill="#8FA1A6"/>';
+ s+='<ellipse cx="95" cy="99" rx="22" ry="4" fill="#C9D6D9"/><ellipse cx="175" cy="99" rx="22" ry="4" fill="#C9D6D9"/>';
+ s+='<rect x="128" y="70" width="14" height="22" rx="3" fill="#FFFFFF" stroke="#6F8388"/><rect x="129" y="'+(low?87:74)+'" width="12" height="'+(low?4:17)+'" rx="2" fill="#4C9AD6"/>';
+ s+='<rect x="256" y="112" width="36" height="52" rx="4" fill="#5E7177"/><rect x="252" y="108" width="44" height="7" rx="3" fill="#44565B"/>';
+ if(fail){s+='<path d="M222 166l16-6 10 8-14 9z" fill="#FFFFFF" stroke="#8FA1A6"/><path d="M262 108c4-12 20-14 26-2z" fill="#F4F4F0" stroke="#8FA1A6"/>';
+  s+='<rect x="214" y="152" width="42" height="30" fill="none" stroke="#D7452E" stroke-width="2"/><rect x="214" y="138" width="92" height="14" fill="#D7452E"/><text x="218" y="148" font-size="9" font-family="sans-serif" fill="#fff">Debris on floor</text>';
+  s+='<rect x="248" y="92" width="52" height="26" fill="none" stroke="#D7452E" stroke-width="2"/><rect x="226" y="78" width="74" height="14" fill="#D7452E"/><text x="230" y="88" font-size="9" font-family="sans-serif" fill="#fff">Bin overfilled</text>';}
+ if(!ref){s+='<rect x="36" y="88" width="198" height="24" fill="none" stroke="#1F9A57" stroke-width="2"/><rect x="36" y="112" width="84" height="14" fill="#1F9A57"/><text x="40" y="122" font-size="9" font-family="sans-serif" fill="#fff">Counter clean</text>';}
+ if(low){s+='<rect x="122" y="64" width="26" height="32" fill="none" stroke="#C98A12" stroke-width="2"/><rect x="150" y="64" width="56" height="14" fill="#C98A12"/><text x="154" y="74" font-size="9" font-family="sans-serif" fill="#fff">Soap 15%</text>';}
+ return s+'</svg>';
+}
+
+/* ---------- Map ---------- */
+var RISK=[['r1','Sierra Clara Medical Center, Emergency Wing',86,'Score down 7 points in 2 weeks; 2 new employees; soap ran out twice.','Supervisor audit today and the disinfection capsule assigned to both new employees.'],['r2','Plaza Citlali Shopping Center, Food Court',81,'Fails between 3 and 6 PM, when traffic peaks.','One more pass added at 3 PM, inside the contracted hours.'],['r3','Altavista Retail, Store 88',74,'Covered by a substitute 4 times this month.','A fixed employee proposed for the site.'],['r4','Hotel Bahía Coral, Tower B',69,'Auto-scrubber out of service for 5 days.','Repair order opened; manual routine until it is back.']];
+var HEAT=[['Restrooms',4,7,13,5],['Food areas',3,11,9,4],['Lobbies',2,3,6,2],['Offices',2,2,3,3]];
+var REG=[['Monterrey','Héctor Garza',94.6],['Mexico City Metro','Laura Benítez',93.1],['Guadalajara','Paola Íñiguez',92.4],['Bajío','Sofía Arriaga',91.0],['Southeast','Karla Pech',90.2],['Northwest','Óscar Valdez',89.3],['State of Mexico','Raúl Montes',87.9],['Puebla and Veracruz','Emilio Zárate',86.4]];
+var BENCH=[['b1','Meridiano Corporate Tower','Top 10% of 164 office towers'],['b2','Grupo Automotriz Lince','Top 20% of 71 showrooms'],['b3','Hotel Bahía Coral','Top 25% of 48 hotels']];
+function vMap(){
+ var h='<div class="role"><h2>Quality Map</h2><span class="who">Regina Castañeda, Operations Director · desktop</span></div>';
+ h+='<div class="grid g4">'+[['91.4','Average quality score, target 90'],['38','Sites flagged for review this week'],['96%','Issues closed with a verified photo'],['14 min','Average response to a complaint (illustrative)'],['6','Clients flagged for an account review']].map(function(k){return '<div class="kpi"><span class="v">'+k[0]+'</span><span class="l">'+k[1]+'</span></div>';}).join('')+'</div>';
+ h+='<div class="grid g2" style="margin-top:14px"><div class="card"><div class="row"><h2>Sites flagged for review this week</h2><span class="pill ariah">Forecast</span></div><p class="small muted">Showing 4 of 38.</p><div class="list">'+RISK.map(function(r){return '<div class="item sev-'+(r[2]>=80?'crit':'warn')+(S.risk[r[0]]?' done':'')+'"><div class="row"><b>'+r[1]+'</b><span class="pill '+(r[2]>=80?'crit':'warn')+' num">Risk '+r[2]+'</span></div><div class="small"><b>Signals:</b> '+r[3]+'</div><div class="did"><b>Action taken:</b> '+r[4]+'</div>'+(S.risk[r[0]]?'<span class="pill ok" style="justify-self:start">Confirmed</span>':'<button class="btn sm pri" data-a="risk" data-id="'+r[0]+'" style="justify-self:start">Confirm action</button>')+'</div>';}).join('')+'</div></div>';
+ h+='<div class="grid"><div class="card"><h2>Where and when checks fail</h2><p class="small muted">Share of photo checks failed, by zone and time of day.</p><div class="tbl"><table><tr><th>Zone</th><th class="r">Morning</th><th class="r">Midday</th><th class="r">Afternoon</th><th class="r">Night</th></tr>'+HEAT.map(function(r){return '<tr><td>'+r[0]+'</td>'+r.slice(1).map(function(v){return '<td class="r"><span class="pill '+(v>=10?'crit':v>=6?'warn':'ok')+' num">'+v+'%</span></td>';}).join('')+'</tr>';}).join('')+'</table></div><div class="did"><b>Forecast:</b> restrooms in the afternoon and food areas at midday will fail first. Routes now put them at the top in those hours.</div></div>';
+ h+='<div class="card"><h2>Score by person in charge</h2><div class="tbl"><table><tr><th>Region</th><th>Manager</th><th class="r">Score</th></tr>'+REG.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td class="r" style="color:var(--'+(r[2]<90?'crit':'good')+')"><b>'+r[2].toFixed(1)+'</b></td></tr>';}).join('')+'</table></div><p class="small muted">The same score is kept by client, site, supervisor and employee.</p></div></div></div>';
+ h+='<div class="grid g2" style="margin-top:14px"><div class="card"><h2>How each client compares</h2><p class="small muted">Against buildings of the same type among 2,300 sites.</p><div class="list">'+BENCH.map(function(b){return '<div class="item"><div class="row"><b>'+b[1]+'</b><span class="pill ok">'+b[2]+'</span></div>'+(S.bench[b[0]]?'<span class="pill ok" style="justify-self:start">Sent with the monthly report in this demo</span>':'<button class="btn sm" data-a="bench" data-id="'+b[0]+'" style="justify-self:start">Send to the client</button>')+'</div>';}).join('')+'</div></div>'+impact('Complaints forecast and prevented: from an assumed 310 a month to 190.')+'</div>';
+ return h;
+}
+
+/* ---------- Causes ---------- */
+var CAUSE=[
+ ['Not enough time in the routine',28,'Operations · the supervisor who built each routine','The zone takes longer than its standard time, so the last tasks are skipped.',['Raise the standard time of that zone with the minutes measured by scan.','Move a low-priority zone to another day instead of adding hours.','If the area grew, send the scope change to Batia Profitability.'],'Plaza Citlali Food Court and 61 other zones'],
+ ['Training gap',24,'Training · Lucía Ferrer','The same employee fails the same task more than twice.',['Send the 30-second coach video for that exact defect the moment the photo fails.','Assign the capsule and hold the next level until it is passed.','Pair the employee with a Lead for one shift.'],'118 employees'],
+ ['Supplies missing',19,'Supplies · Iván Duarte','Soap, paper or liners ran out before the refill.',['Reorder from the dispenser reading, not from the calendar.','Keep a 3-day reserve at sites that ran out twice in a month.'],'Sierra Clara Emergency Wing and 44 other sites'],
+ ['Covered by a substitute',14,'Operations · each manager','A substitute who does not know the site covered the shift.',['Give the substitute the site routine with reference photos at check-in.','Build a small pool of substitutes per site, not per region.'],'Altavista Store 88 and 27 other sites'],
+ ['Equipment out of service',9,'Maintenance · Rodrigo Salas','A machine was down for more than 2 days.',['Schedule service from the usage reading, before the failure.','Keep one spare machine per region.'],'Hotel Bahía Coral Tower B and 11 other sites'],
+ ['Outside the contract',6,'Sales · the account manager','The client expects a task the contract does not include.',['Show the client the agreed standard and quote the extra task.','Review the scope at every renewal.'],'9 clients']
+];
+function vCauses(){
+ var h='<div class="role"><h2>Causes</h2><span class="who">Why checks fail and clients complain · last 90 days</span></div>';
+ h+='<div class="card"><div class="row"><h2>Failed photo checks, by root cause</h2><span class="small muted">Open a cause for the person in charge and the smart recommendation</span></div><div class="list">'+CAUSE.map(function(l,i){
+  var open=i===S.cause,x='<div class="item"'+(open?' style="border-color:var(--accent)"':'')+'><button class="zone" data-a="cause" data-id="'+i+'" style="display:grid;gap:4px;border:0;padding:0"><span class="row small" style="width:100%"><span class="n">'+l[0]+'</span><span class="num"><b>'+l[1]+'%</b></span></span><span class="prog" style="width:100%"><i style="width:'+(l[1]/28*100)+'%"></i></span></button>';
+  if(open){x+='<div class="small"><b>In charge:</b> '+l[2]+'</div><div class="small"><b>What happens:</b> '+l[3]+'</div><div class="did"><b>Smart recommendation to prevent it</b><div class="check" style="margin-top:6px">'+l[4].map(function(t){return '<div><span class="dot ar"></span>'+t+'</div>';}).join('')+'</div></div><div class="small"><b>Showing this pattern today:</b> '+l[5]+'</div>'+(S.plan[i]?'<span class="pill ok" style="justify-self:start">Plan applied. Tasks assigned to the person in charge; review in 30 days</span>':'<button class="btn sm pri" data-a="plan" data-id="'+i+'" style="justify-self:start">Apply the prevention plan</button>');}
+  return x+'</div>';}).join('')+'</div></div>';
+ h+='<div class="grid g2" style="margin-top:14px"><div class="card"><h2>Complaints by type</h2>'+bars([['Restrooms',34],['Trash not collected',21],['Floors',17],['Staff presence or attitude',12],['Odor',9],['Other',7]],34)+'<div class="did"><b>Repeat problems:</b> 41 sites failed the same zone 3 times in 30 days. Each one now has a supervisor audit scheduled.</div></div>';
+ h+='<div class="grid"><div class="card"><h2>Cost of poor quality, per month</h2><p class="small muted">Planning assumptions, in US dollars.</p><div class="tbl"><table><tr><td>Rework: hours spent redoing a zone</td><td class="r">$60K</td></tr><tr><td>Client penalties</td><td class="r">$60K</td></tr><tr><td>Credit notes</td><td class="r">$9K</td></tr><tr><td><b>Total</b></td><td class="r"><b>$129K</b></td></tr></table></div><p class="small">Plus $58K of monthly billing lost in a year to quality, shown in Batia Profitability.</p></div>'+impact('Rework cut by 40% once each failure is traced to its cause: $24K per month.')+'</div></div>';
+ return h;
+}
+
+/* ---------- Loop ---------- */
+var STEPS=[['2:14 PM','Photo check failed','Restrooms, 2nd floor · Plaza Citlali Shopping Center. Bin overfilled, debris on the floor.'],['2:14 PM','Root cause found','Supplies and time: the paper dispenser has read empty since 1:40 PM, and the zone runs 9 minutes over its standard.'],['2:15 PM','Correction assigned','Refill sent from the site reserve. Task opened for Ana Lucía Torres with a 20-minute deadline.'],['2:15 PM','Coach video sent','30 seconds: how to change the liner before the bin overflows.'],['2:31 PM','Corrected photo verified','All 4 factors pass.'],['2:31 PM','Closed and client notified','Before and after photos added to the client portal. In this staged example 17 minutes pass from failure to closure. It is not a service-level commitment.']];
+var MSG=[['m1','Andrés Villaseñor, Meridiano Corporate Tower','Third time this month the 2nd floor restrooms are out of paper by 4 PM.','Frustrated and rising: third message in 30 days','crit','Restrooms and supplies. Routed to Carla Mendoza.','Mr. Villaseñor, you are right, and here is what changes today: the 2nd floor dispensers now reorder from their own level reading, and a refill pass is added at 3 PM. I attach this week’s photo record for that restroom.'],['m2','Dr. Peña, Sierra Clara Medical Center','Please confirm the isolation rooms were disinfected last night.','Neutral: a request for proof','ok','Proof of service. Answered from the record.','Dr. Peña, confirmed: the 6 isolation rooms were disinfected between 9:10 and 10:25 PM. The scan times and verified photos are attached.'],['m3','Renata Uribe, Hotel Bahía Coral','We should talk about the lobby before the renewal.','Warning sign before a formal complaint','warn','No complaint filed. Account manager alerted; lobby audit scheduled for tomorrow.','Ms. Uribe, thank you for telling us. A supervisor will audit the lobby tomorrow at 8 AM and I will send you the result and the plan the same day.']];
+function vLoop(){
+ var h='<div class="role"><h2>Issue Loop</h2><span class="who">One failure and one complaint, from start to finish</span></div>';
+ var btn=['Find the root cause','Assign the correction','Send the coach video','Verify the corrected photo','Close and notify the client'];
+ h+='<div class="grid g2"><div class="card"><div class="row"><h2>A failed check, from failure to closure</h2><span class="pill">Staged example</span><span class="pill '+(S.loop>=5?'ok':'warn')+'">'+(S.loop>=5?'Closed':'Open')+'</span></div><div class="list">'+STEPS.slice(0,S.loop+1).map(function(s,i){return '<div class="item'+(i===0?' sev-crit':' sev-ariah')+'"><div class="row"><b>'+s[1]+'</b><span class="small muted num">'+s[0]+'</span></div><div class="small">'+s[2]+'</div>'+(i===0?scene('fail'):'')+(i===4?scene('passfull'):'')+'</div>';}).join('')+'</div>'+(S.loop<5?'<button class="btn pri" data-a="loop" style="justify-self:start">'+btn[S.loop]+'</button>':'')+'<p class="small muted">Photo analysis is simulated in this demonstration.</p></div>';
+ h+='<div class="card"><div class="row"><h2>Client messages</h2><span class="pill ariah">Tone read on every message</span></div><div class="list">'+MSG.map(function(m){return '<div class="item sev-'+(m[4]==='ok'?'ariah':m[4])+(S.rep[m[0]]?' done':'')+'"><div><b>'+m[1]+'</b><div class="small">“'+m[2]+'”</div></div><div class="row" style="justify-content:flex-start"><span class="pill '+m[4]+'">'+m[3]+'</span></div><div class="small"><b>Classified:</b> '+m[5]+'</div><div class="letter">'+m[6]+'</div>'+(S.rep[m[0]]?'<span class="pill ok" style="justify-self:start">Reply approved (simulated). Nothing was sent</span>':'<button class="btn sm pri" data-a="rep" data-id="'+m[0]+'" style="justify-self:start">Approve reply</button>')+'</div>';}).join('')+'</div></div></div>';
+ h+='<div class="grid g2" style="margin-top:14px"><div class="card"><h2>Supervisor audits, where they matter</h2><div class="tbl"><table><tr><td>Audits picked for this week</td><td class="r">46 of 2,300 sites</td></tr><tr><td>Agreement between supervisor and system scores</td><td class="r">93%</td></tr><tr><td>Disagreements to review</td><td class="r">3</td></tr></table></div><p class="small muted">The human eye goes where the risk is, and keeps the automatic scoring honest.</p></div><div class="card"><h2>Video walkthrough</h2><p class="small">The supervisor films two minutes walking the floor. The whole floor is scored, not one photo per zone.</p>'+(S.walk?'<div class="tbl"><table><tr><td>Zones scored</td><td class="r">14</td></tr><tr><td>At standard</td><td class="r">12</td></tr><tr><td>Below standard</td><td class="r">2: stairwell B, break room</td></tr></table></div><p class="small muted">The walkthrough reading is simulated in this demonstration.</p>':'<button class="btn ar" data-a="walk" style="justify-self:start">Score a 2-minute walkthrough</button>')+'</div></div>';
+ return h;
+}
+
+/* ---------- Standard ---------- */
+function vStd(){
+ var s=S.score,base=48200,adj=s<90?-Math.min(5,(90-s))*0.01:(s>95?Math.min(2.5,(s-95)*0.5)*0.01:0);
+ var h='<div class="role"><h2>Client Standard</h2><span class="who">Meridiano Corporate Tower · standard agreed with Andrés Villaseñor</span></div>';
+ h+='<div class="grid g2"><div class="card"><h2>The standard, photographed with the client</h2><p class="small muted">At the start, each zone is photographed the way the client wants it. Every check is scored against this client’s standard, not a generic one.</p>'+scene('ref')+'<div class="tbl"><table><tr><th>Zone</th><th class="r">Weight for this client</th></tr><tr><td>Restrooms</td><td class="r">35%</td></tr><tr><td>Lobby</td><td class="r">25%</td></tr><tr><td>Offices</td><td class="r">20%</td></tr><tr><td>Break rooms</td><td class="r">10%</td></tr><tr><td>Other areas</td><td class="r">10%</td></tr></table></div></div>';
+ h+='<div class="grid"><div class="card"><div class="row"><h2>Score shared with the client</h2><span class="total">93.1</span></div><div class="check"><div><span class="dot ok"></span>Agreed minimum: 90. Bonus above 95.</div><div><span class="dot ok"></span>412 ratings from building occupants this month, by scanning the code in each area: 4.5 of 5.</div><div><span class="dot warn"></span>Lowest area for occupants: restrooms, 2nd floor, in the afternoon.</div><div><span class="dot ok"></span>Lobby floor covered by robot R-07 today: 98% (simulated reading).</div></div></div>';
+ h+='<div class="card"><h2>Price linked to the score</h2><div class="field"><label for="sc">Score this month: <b>'+s+'</b></label><input id="sc" type="range" min="80" max="100" step="1" value="'+s+'" data-i="score"></div><div class="tbl"><table><tr><td>Contract price</td><td class="r">'+usd(base)+'</td></tr><tr><td>'+(adj<0?'Credit calculated for review':adj>0?'Bonus calculated for review':'No adjustment')+'</td><td class="r" style="color:var(--'+(adj<0?'crit':'good')+')"><b>'+(adj===0?'$0':usd(base*adj))+'</b></td></tr><tr><td><b>Invoice this month, if approved</b></td><td class="r"><b>'+usd(base*(1+adj))+'</b></td></tr></table></div><p class="small muted">Below 90: 1% credit per point, up to 5%. Above 95: 0.5% bonus per point, up to 2.5%. The amount is calculated for Finance review; nothing is issued automatically.</p></div></div></div>';
+ h+='<div class="grid g2" style="margin-top:14px"><div class="card flat"><div class="row"><h3>Measured hygiene and air</h3><span class="pill">Next phase</span></div><div class="check"><div><span class="dot ar"></span>Surface hygiene readings logged by zone, for hospitals and food areas.</div><div><span class="dot ar"></span>Odor and air sensors in restrooms, next to the restroom machines.</div></div><p class="small muted">Requires equipment not included in the first phase.</p></div>'+impact('Clients kept by an agreed, visible standard: half of the billing lost to quality each year, $29K of monthly billing retained.')+'</div>';
+ return h;
+}
+
+/* ---------- New business ---------- */
+var NEED=[['n1','Meridiano Corporate Tower, stairwell B','Peeling paint on about 40 m² of wall','Batia Maintenance','Repaint',620],['n2','Sierra Clara Medical Center, main corridor','Floor finish worn: gloss down 30% in 60 days','Extra service','Strip and wax 800 m²',1520],['n3','Plaza Citlali Shopping Center, Food Court','6 ceiling lights out','Batia Maintenance','Replace lights',210],['n4','Nortek Logistics Park, office block','Window blinds broken in 3 offices','Batia Maintenance','Replace blinds',340],['n5','Hotel Bahía Coral, restrooms 3rd floor','Water stain under a sink: probable leak','Batia Maintenance','Plumbing repair',180],['n6','Altavista Retail, Store 214','Stains on the entrance carpet','Extra service','Deep clean',290]];
+function safety(){
+ var st=[['Urgent alert','Sent at once to the site contact and the supervisor. It is not a quote and it does not wait.'],['Named response','Carla Mendoza, supervisor, confirms she is on site and the exit is kept clear.'],['Verified resolution','The latch is repaired and a new photo confirms the door closes.']];
+ return '<div class="card" style="margin-top:14px"><div class="row"><h2>A safety finding is handled apart</h2><span class="pill crit">Not a sales opportunity</span></div><div class="small"><b>Nortek Logistics Park, Dock 2:</b> emergency exit door does not latch.</div><div class="list">'+st.slice(0,S.safe).map(function(x,i){return '<div class="item sev-'+(i===2?'ariah':'crit')+'"><b>'+(i+1)+' · '+x[0]+'</b><div class="small">'+x[1]+'</div></div>';}).join('')+'</div>'+(S.safe<3?'<button class="btn sm pri" data-a="safe" data-id="x" style="justify-self:start">'+['Raise the urgent alert (simulated)','Record the named response (simulated)','Verify the resolution (simulated)'][S.safe]+'</button>':'<span class="pill ok" style="justify-self:start">Three separate steps, each recorded</span>')+'</div>';
+}
+function vBiz(){
+ var sent=Object.keys(S.q).length,acc=NEED.filter(function(n){return S.acc[n[0]];}).reduce(function(a,n){return a+n[5];},0);
+ var h='<div class="role"><h2>New Business</h2><span class="who">What the photos show beyond cleaning · quoted for other Grupo Batia units</span></div>';
+ h+='<div class="grid g4">'+[['184','Needs detected this month'],['69','Draft quotes prepared'],['24','Simulated client approvals'],['$33.6K','Illustrative value of those quotes']].map(function(k){return '<div class="kpi"><span class="v">'+k[0]+'</span><span class="l">'+k[1]+'</span></div>';}).join('')+'</div>';
+ h+='<div class="card" style="margin-top:14px"><div class="row"><h2>Detected in this week’s photos</h2><span class="small muted">Showing 6 of 41 · simulated approvals: <b class="num">'+usd(acc)+'</b></span></div><div class="list">'+NEED.map(function(n){var st=S.acc[n[0]]?'<span class="pill ok" style="justify-self:start;white-space:normal">Simulated approval. The work would be proposed to '+n[3]+'</span>':(S.q[n[0]]?'<div class="row" style="justify-content:flex-start"><span class="pill ariah">Draft quote prepared. Not sent</span><button class="btn sm" data-a="acc" data-id="'+n[0]+'">Simulate client approval</button></div>':'<button class="btn sm pri" data-a="q" data-id="'+n[0]+'" style="justify-self:start">Prepare a draft quote</button>');return '<div class="item"><div class="row"><b>'+n[1]+'</b><span class="num"><b>'+usd(n[5])+'</b></span></div><div class="small"><b>Seen in the photo:</b> '+n[2]+'</div><div class="did"><b>Drafted:</b> '+n[4]+', by '+n[3]+', with the photo attached.</div>'+st+'</div>';}).join('')+'</div><p class="small muted">Detection from photos is simulated in this demonstration. '+sent+' draft quotes prepared in this session. No quote is sent, accepted or paid.</p></div>'+safety();
+ h+='<div class="grid g2" style="margin-top:14px"><div class="card flat"><h3>What the system looks for</h3><div class="check"><div><span class="dot ar"></span>Maintenance: paint, lights, leaks, broken tiles, doors and locks.</div><div><span class="dot ar"></span>Deep cleaning: worn floor finish, carpet stains, glass, facades.</div><div><span class="dot crit"></span>Safety findings are never quoted. They go to an urgent alert.</div><div><span class="dot ar"></span>Supplies: dispensers missing or damaged.</div></div></div>'+impact('About 3% of sites receive a quote each month and 35% accept, at $1,400 on average: $34K of new revenue per month.')+'</div>';
+ return h;
+}
+
+/* ---------- Impact ---------- */
+function vImpact(){
+ var rows=[['Rework','Each failure traced to its cause and fixed in the shift','Rework at 2% of labor cost, cut by 40%','$24K saved a month'],['New business','Maintenance, deep cleaning and security needs seen in photos and quoted','3% of sites quoted a month, 35% accepted, $1,400 average','$34K of new revenue a month'],['Clients kept','An agreed standard and a shared score','Half of the $58K of monthly billing lost to quality in a year','$29K of monthly billing retained'],['Complaints','Forecast and prevented','An assumed 310 a month','Down to 190']];
+ var h='<div class="role"><h2>Projected Impact</h2><span class="who">Model projection built on planning assumptions</span></div>';
+ h+='<div class="grid g3"><div class="kpi"><span class="v">$58K</span><span class="l">Projected per month: $24K saved and $34K of new revenue</span></div><div class="kpi"><span class="v">$700K</span><span class="l">Projected per year</span></div><div class="kpi"><span class="v">$29K</span><span class="l">Projected monthly billing retained each year</span></div></div>';
+ h+='<div class="card" style="margin-top:14px"><h2>Where it comes from</h2><div class="tbl"><table><tr><th>Lever</th><th>What changes</th><th>Planning assumption</th><th>Projection</th></tr>'+rows.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td><b>'+r[3]+'</b></td></tr>';}).join('')+'</table></div><p class="small muted">Model projections at full adoption, in US dollars. Penalties are counted in Batia Workforce and not repeated here. Price linked to the score is not counted. All baselines are planning assumptions to be replaced with Grupo Batia actuals; they are targets, not results to date.</p></div>';
+ h+='<div class="grid g3" style="margin-top:14px">'+[['Predicts','Which sites will get a complaint this week, which zones fail at which hour, which clients will leave.'],['Solves','Finds the cause, sends the correction and the coach video, verifies the photo, answers the client.'],['Sells','Shares the score with the client, links it to the price, and quotes every need it sees in the building.']].map(function(c){return '<div class="card"><span class="pill ariah" style="justify-self:start">'+c[0]+'</span><p>'+c[1]+'</p></div>';}).join('')+'</div>';
+ return h;
+}
+
+var VIEWS={map:vMap,causes:vCauses,loop:vLoop,standard:vStd,'new-business':vBiz,impact:vImpact};
+function route(){var r=(location.hash||'').replace('#','');return VIEWS[r]?r:'map';}
+function render(){
+ var r=route();
+ $('#nav').innerHTML=ROUTES.map(function(x){return '<a href="#'+x[0]+'" class="'+(x[0]===r?'on':'')+'"'+(x[0]===r?' aria-current="page"':'')+'>'+x[1]+'</a>';}).join('');
+ $('#view').innerHTML=VIEWS[r]();
+}
+var A={
+ risk:function(d){S.risk[d.id]=true;},
+ bench:function(d){S.bench[d.id]=true;},
+ cause:function(d){S.cause=+d.id;},
+ plan:function(d){S.plan[+d.id]=true;},
+ loop:function(){S.loop=Math.min(5,S.loop+1);},
+ rep:function(d){S.rep[d.id]=true;},
+ walk:function(){S.walk=true;},safe:function(){S.safe=Math.min(3,S.safe+1);},
+ q:function(d){S.q[d.id]=true;},
+ acc:function(d){S.acc[d.id]=true;}
+};
+document.addEventListener('click',function(e){var t=e.target.closest('[data-a]');if(!t||t.disabled){return;}var f=A[t.dataset.a];if(f){f(t.dataset);render();}});
+document.addEventListener('change',function(e){var t=e.target,k=t.dataset&&t.dataset.i;if(!k){return;}
+ if(k==='score'){S.score=+t.value;render();}
+});
+window.addEventListener('hashchange',function(){render();window.scrollTo(0,0);});
+var _render=render;render=function(){_render();var n=document.querySelector('#nav'),a=n&&n.querySelector&&n.querySelector('a.on');if(a){n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2;}};
+render();
+})();
+</script>
+</body>
+</html>

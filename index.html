@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grupo Batia Systems Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F8FD; --surface:#FFFFFF; --soft:#EEF4FC; --ink:#0B2A6B; --muted:#5A6B8C; --line:#D5E0F2;
+  --accent:#0033CC; --accent-ink:#FFFFFF; --ariah:#2F7BD9; --ariah-soft:#E6F0FC;
+  --display:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;padding-bottom:40px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-0.01em}
+h1{font-size:26px;font-weight:800}
+h2{font-size:17px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ariah);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{height:96px;width:auto;display:block}
+@media (max-width:600px){.logo{height:84px}}
+.name{font-family:var(--display);font-weight:800;font-size:18px}
+.sub{color:var(--muted);font-size:13px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{background:var(--soft);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.ariah{background:var(--ariah-soft);border-color:#C7DDF6;color:#1B5FAD}
+.hero{padding:26px 0 6px}
+.hero p{color:var(--muted);max-width:62ch;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:20px}
+.card{display:grid;gap:8px;align-content:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;transition:border-color .12s,transform .12s}
+.card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.card .n{font-family:var(--display);font-weight:700;font-size:12px;color:var(--ariah);letter-spacing:.04em}
+.card p{color:var(--muted);font-size:14px}
+.card .go{font-weight:600;color:var(--accent);font-size:14px}
+.note{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.note p{color:var(--muted);font-size:13px;margin-top:6px}
+.concept{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:#FFFFFF;text-align:center;font-size:13px;font-weight:600;letter-spacing:.02em;padding:7px 10px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <img class="logo" src="logo.png" alt="Grupo Batia Facility Services">
+      <div>
+        <div class="name">Systems Portfolio</div>
+        <div class="sub">Grupo Batia &middot; Mexico reference operation</div>
+      </div>
+    </div>
+    <div class="pills">
+      <span class="pill ariah">Mexico prototype since March 2023</span>
+      <span class="pill">Simulated actions</span>
+      <span class="pill">Illustrative data</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Seven systems, one operation</h1>
+    <p>Each module is a separate example. Open any one of them: they run in the browser, with no install and no sign-in. Every send, order, signature, dispatch, approval and billing step on screen is simulated.</p>
+  </section>
+
+  <div class="grid">
+    <a class="card" href="01-control-tower/">
+      <span class="n">01</span>
+      <h2>Batia Control Tower</h2>
+      <p>Every position gets its day, routine and corrective work in one list. What nobody closes goes one level up.</p>
+      <span class="go">Open &rarr;</span>
+    </a>
+    <a class="card" href="02-workforce/">
+      <span class="n">02</span>
+      <h2>Batia Workforce</h2>
+      <p>The cleaner's app and the supervisor's console: check-in, zone codes, photo proof and the exceptions that follow.</p>
+      <span class="go">Open &rarr;</span>
+    </a>
+    <a class="card" href="03-profitability/">
+      <span class="n">03</span>
+      <h2>Batia Profitability</h2>
+      <p>Margin by client and site, the leaks behind it, and price adjustment prepared as drafts for review.</p>
+      <span class="go">Open &rarr;</span>
+    </a>
+    <a class="card" href="04-supplies/">
+      <span class="n">04</span>
+      <h2>Batia Supplies</h2>
+      <p>Any non-core purchase: quotes compared, approval routed, order drafted and the result recorded.</p>
+      <span class="go">Open &rarr;</span>
+    </a>
+    <a class="card" href="05-quality/">
+      <span class="n">05</span>
+      <h2>Batia Quality</h2>
+      <p>Why checks fail, one failure from start to closure, the standard agreed with the client and what the photos reveal.</p>
+      <span class="go">Open &rarr;</span>
+    </a>
+    <a class="card" href="06-sales/">
+      <span class="n">06</span>
+      <h2>Batia Sales</h2>
+      <p>Opportunities, a bid costed from the company's own site records, and what the next bid learns from the last.</p>
+      <span class="go">Open &rarr;</span>
+    </a>
+    <a class="card" href="07-contracts/">
+      <span class="n">07</span>
+      <h2>Batia Contracts</h2>
+      <p>Reading the contract before signing, checking scope afterwards, and the file that must be complete before billing.</p>
+      <span class="go">Open &rarr;</span>
+    </a>
+  </div>
+
+  <section class="note">
+    <h2>About this material</h2>
+    <p>Product concept with illustrative data. Client, supplier, site and employee names are examples. Each module is a separate example: a customer name that appears in two modules does not describe the same case. Sending, ordering, signing, dispatching, approving and billing are simulated on screen; nothing is sent to a real party. Controls and data specific to Mexico are examples from the Mexico reference operation and do not represent compliance in any other country. Impact figures are model projections built on planning assumptions, not achieved results.</p>
+  </section>
+</main>
+
+<div class="concept" role="note">Product concept &middot; Results may vary</div>
+
+</body>
+</html>

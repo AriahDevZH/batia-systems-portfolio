@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batia Supplies Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: brand bar, role tabs, one working screen per role. White cards on a pale blue field; the two blues of the Grupo Batia logo, light theme only. */
+  --bg:#F5F8FD; --surface:#FFFFFF; --soft:#EEF4FC; --ink:#0B2A6B; --muted:#5A6B8C; --line:#D5E0F2;
+  --accent:#0033CC; --accent-ink:#FFFFFF; --ariah:#2F7BD9; --ariah-soft:#E6F0FC;
+  --good:#1B7A45; --good-soft:#E2F2E8; --warn:#8F5C06; --warn-soft:#FAEFD8; --crit:#B23622; --crit-soft:#FAE5E0;
+  --display:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-0.01em}
+h1{font-size:26px;font-weight:800}
+h2{font-size:17px;font-weight:700}
+h3{font-size:14px;font-weight:700}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ariah);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{height:96px;width:auto;display:block}
+@media (max-width:600px){.logo{height:84px}}
+.concept{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:#FFFFFF;text-align:center;font-size:13px;font-weight:600;letter-spacing:.02em;padding:7px 10px}
+body{padding-bottom:40px}
+.bname{font-family:var(--display);font-weight:800;font-size:17px}
+.sub{color:var(--muted);font-size:13px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap;background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+.pill.ariah{background:var(--ariah-soft);color:var(--ariah);border-color:transparent}
+.pill.ok{background:var(--good-soft);color:var(--good);border-color:transparent}
+.pill.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.pill.crit{background:var(--crit-soft);color:var(--crit);border-color:transparent}
+.intro{padding:20px 0 6px;display:grid;gap:6px}
+.intro p{color:var(--muted);max-width:68ch}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin-bottom:6px;scrollbar-width:thin;position:sticky;top:0;z-index:5;background:var(--bg)}
+.nav a{flex:none;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+.nav a.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.role{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.role .who{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.split{display:grid;gap:18px;grid-template-columns:minmax(0,380px) minmax(0,1fr);align-items:start}
+@media (max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;align-content:start;min-width:0}
+.card.flat{background:var(--soft)}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:2px;align-content:start}
+.kpi .v{font-family:var(--display);font-weight:800;font-size:24px;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--muted);font-size:13px}
+.kpi .d{font-size:12px;font-weight:600;color:var(--good)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.stack{display:grid;gap:8px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.num{font-variant-numeric:tabular-nums}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 12px;font-weight:600;font-size:14px;cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ar{background:var(--ariah);border-color:var(--ariah);color:var(--surface)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn.block{width:100%;text-align:center}
+.btn[disabled]{opacity:.5;cursor:default}
+.list{display:grid;gap:8px}
+.item{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px;background:var(--surface)}
+.item.sev-crit{border-left:4px solid var(--crit)}
+.item.sev-warn{border-left:4px solid var(--warn)}
+.item.sev-ariah{border-left:4px solid var(--ariah)}
+.item.done{opacity:.6}
+.did{background:var(--ariah-soft);color:var(--ink);border-radius:8px;padding:8px 10px;font-size:13px}
+.did b{color:var(--ariah)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.phone{width:100%;max-width:372px;margin:0 auto;border:9px solid var(--ink);border-radius:36px;background:var(--surface);overflow:hidden}
+.screen{min-height:640px;display:flex;flex-direction:column}
+.pbody{flex:1;padding:16px;display:grid;gap:12px;align-content:start}
+.ptabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--soft)}
+.ptabs button{border:0;background:none;padding:11px 4px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.ptabs button.on{color:var(--accent);box-shadow:inset 0 2px 0 var(--accent)}
+.zone{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:11px 12px;cursor:pointer}
+.zone[disabled]{opacity:.5;cursor:default}
+.zone .n{font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:5px 10px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.scene{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.check{display:grid;gap:5px;font-size:13px}
+.check div{display:flex;gap:8px;align-items:baseline}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+.dot.ok{background:var(--good)}.dot.warn{background:var(--warn)}.dot.crit{background:var(--crit)}.dot.ar{background:var(--ariah)}
+.regions{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.region{text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px;cursor:pointer;display:grid;gap:4px}
+.region.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.region b{font-size:13px}
+.region span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{position:relative;height:14px;border-radius:7px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:7px}
+.bar i.over{background:var(--crit)}
+.bar u{position:absolute;top:-2px;bottom:-2px;left:80%;width:2px;background:var(--ink)}
+.prog{height:8px;border-radius:4px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent)}
+.bubble{border-radius:12px;padding:9px 12px;font-size:14px;max-width:88%}
+.bubble.me{background:var(--accent);color:var(--accent-ink);justify-self:end}
+.bubble.ar{background:var(--ariah-soft)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.field{display:grid;gap:4px;font-size:13px}
+.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--surface);width:100%;font-size:14px}
+input.min{width:64px;border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:var(--surface);text-align:right}
+.stars{display:flex;gap:4px}
+.stars button{border:1px solid var(--line);background:var(--surface);border-radius:8px;width:38px;height:38px;font-weight:700;cursor:pointer}
+.stars button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.total{font-family:var(--display);font-weight:800;font-size:34px;font-variant-numeric:tabular-nums}
+.foot{color:var(--muted);font-size:12px;padding:22px 0 30px}
+@media (prefers-reduced-motion:no-preference){.pulse{animation:pulse 1.1s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}}
+.letter{white-space:pre-wrap;font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px}
+input[type=range]{width:100%;accent-color:var(--accent);padding:0;border:0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><img class="logo" src="logo.png" alt="Grupo Batia Facility Services"><div><div class="bname">Batia Supplies</div><div class="sub">Grupo Batia · Mexico reference operation</div></div></div>
+  <div class="tags"><span class="pill">Mexico prototype since March 2023</span><span class="pill">Simulated actions</span><span class="pill">Illustrative data</span></div>
+</div></header>
+<main class="wrap">
+  <section class="intro">
+    <h1>Send it. It is compared, approved and recorded</h1>
+    <p>Every company loses money on hundreds of small purchases nobody manages. Batia Supplies takes any non-core purchase from the client, compares quotes, routes the approval, drafts the order and records the result. The same system is designed to keep every site stocked.</p>
+  </section>
+  <nav class="nav" id="nav" aria-label="Screens"></nav>
+  <section id="view"></section>
+  <footer class="foot">Product concept with illustrative data. Client, supplier, site and employee names are examples. Each module is a separate example: a customer name that appears in two modules does not describe the same case. Sending, ordering, signing, dispatching, approving and billing are simulated on screen; nothing is sent to a real party. Controls and data specific to Mexico are examples from the Mexico reference operation and do not represent compliance in any other country. Impact figures are model projections built on planning assumptions, not achieved results.</footer>
+</main>
+<div class="concept" role="note">Product concept · Results may vary</div>
+<script>
+(function(){
+var ROUTES=[['request-desk','Request Desk'],['savings','Savings Ledger'],['supply-map','Supply Map'],['purchasing','Smart Purchasing'],['suppliers','Supplier Scorecard'],['service','Supplies as a Service'],['impact','Projected Impact']];
+var REQ={
+ r1:{who:'Andrés Villaseñor, Meridiano Corporate Tower',text:'12 LED ceiling panels, 60 by 60, for floor 7. Photo attached.',cat:'Maintenance parts · lighting',q:[['Sumco',318,'Tomorrow',4.6],['Proveedora Lumen',342,'Tomorrow',4.4],['Ferre-Industrial del Valle',365,'3 days',4.1]],why:'Lowest price, next-day delivery, best rating.',before:402,rule:'auto'},
+ r2:{who:'Renata Uribe, Hotel Bahía Coral',text:'Uniforms for 6 front-desk staff, same model as last year.',cat:'Uniforms',q:[['Uniformes Zenda',684,'6 days',4.7],['Sumco',702,'9 days',4.5],['Textiles Arcos',655,'15 days',3.8]],why:'Not the cheapest: the cheapest takes 15 days and rates 3.8. Sumco lost this one on delivery time.',before:810,rule:'client'},
+ r3:{who:'Andrés Villaseñor, Meridiano Corporate Tower',text:'Coffee and pantry supplies for 3 floors, every week.',cat:'Pantry · recurring',q:[['Sumco',436,'Weekly',4.6],['Abarrotes Mayoreo Norte',451,'Weekly',4.2],['Distribuidora Café Altura',489,'Weekly',4.5]],why:'Lowest monthly price. Set as a recurring order.',before:540,rule:'auto'},
+ r4:{who:'Dr. Peña, Sierra Clara Medical Center',text:'Pest control for the basement storage area.',cat:'General services',q:[['Control Plagas Sanix',260,'Saturday',4.5],['FumiPro del Centro',240,'Next week',3.9],['Batia Maintenance',275,'Saturday',4.6]],why:'Best balance of price and date. Batia Maintenance was not the cheapest and did not win.',before:330,rule:'auto'}
+};
+var S={rq:{r1:0,r2:0,r3:0,r4:0},sel:'r1',stock:{},abn:{},count:false,sub:{},buy:false,watch:{},rot:false,parts:false,sim:{u:1100,fee:2.1,v:0},rep:false};
+var $=function(s){return document.querySelector(s);};
+function usd(n){return (n<0?'−$':'$')+Math.abs(Math.round(n)).toLocaleString('en-US');}
+function impact(t){return '<div class="card"><div class="row"><h2>Model projection for this tool</h2><span class="pill">Planning assumptions · not achieved</span></div><p class="small">'+t+'</p></div>';}
+function done(l){return '<span class="pill ok" style="justify-self:start">'+l+'</span>';}
+function btn(a,id,l,c){return '<button class="btn sm '+(c||'pri')+'" data-a="'+a+'" data-id="'+id+'" style="justify-self:start">'+l+'</button>';}
+function kpis(a){return '<div class="grid g4">'+a.map(function(k){return '<div class="kpi"><span class="v">'+k[0]+'</span><span class="l">'+k[1]+'</span></div>';}).join('')+'</div>';}
+
+/* ---------- Request desk ---------- */
+var STL=['New request','Sample comparison','Approved','Order drafted (simulated)','Reconciliation pending human confirmation'];var AFF={'Sumco':1,'Batia Maintenance':1};
+function vDesk(){
+ var r=REQ[S.sel],st=S.rq[S.sel],h='<div class="role"><h2>Request Desk</h2><span class="who">Any non-core purchase a client sends · by message, photo or portal</span></div>';
+ h+=kpis([['412','Requests this month'],['3','Sample quotes compared per request'],['68%','Within the client’s own approval rule'],['94%','Invoices that match their order, for a person to confirm']]);
+ h+='<div class="grid g2" style="margin-top:14px"><div class="card"><h2>Requests</h2><div class="list">'+Object.keys(REQ).map(function(k){var x=REQ[k],s=S.rq[k];return '<button class="zone" data-a="sel" data-id="'+k+'" style="display:grid;gap:4px;'+(k===S.sel?'border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)':'')+'"><span class="row" style="width:100%"><span class="n small">'+x.who+'</span><span class="pill '+(s===4?'ok':s?'ariah':'')+'">'+STL[s]+'</span></span><span class="small">“'+x.text+'”</span></button>';}).join('')+'</div></div>';
+ h+='<div class="card"><div class="row"><h2>'+r.cat+'</h2><span class="pill '+(st===4?'ok':'ariah')+'">'+STL[st]+'</span></div><div class="small">“'+r.text+'”</div>';
+ if(st===0){h+=btn('step','x','Compare three sample quotes','ar');}
+ if(st>=1){h+='<div class="tbl"><table><tr><th>Supplier</th><th class="r">Price</th><th>Delivery</th><th class="r">Rating</th></tr>'+r.q.map(function(q,i){return '<tr'+(i===0?' style="background:var(--soft)"':'')+'><td>'+(i===0?'<b>'+q[0]+'</b> <span class="pill ok">Recommended</span>':q[0])+(AFF[q[0]]?' <span class="pill warn">Affiliated: group company</span>':'')+'</td><td class="r">'+usd(q[1])+'</td><td>'+q[2]+'</td><td class="r">'+q[3]+'</td></tr>';}).join('')+'</table></div><p class="small muted">Sample quotes for the concept. No live supplier was contacted.</p><div class="did"><b>Why:</b> '+r.why+'</div><div class="small"><b>Spend to approve:</b> '+usd(r.q[0][1])+'. <b>Approval step:</b> '+(r.rule==='auto'?'under the client’s $500 limit, so their own rule can approve it.':'above the client’s $500 limit, so the client must approve it.')+'</div>';}
+ if(st===1){h+=btn('step','x',r.rule==='auto'?'Record the approval by rule (simulated)':'Simulate the client’s approval');}
+ if(st===2){h+='<div class="did"><b>Approved:</b> '+usd(r.q[0][1])+(r.rule==='auto'?' by the client’s own rule.':' by the client.')+' No order exists yet.</div>'+btn('step','x','Draft the order (simulated)');}
+ if(st===3){h+='<div class="did"><b>Order drafted (simulated).</b> No order was placed with a supplier.</div>'+btn('step','x','Simulate delivery and invoice');}
+ if(st===4){h+='<div class="check"><div><span class="dot ok"></span>Simulated delivery, signed for by the requester.</div><div><span class="dot ok"></span>Simulated invoice compared with the order: it appears to match. Reconciliation is pending human confirmation.</div><div><span class="dot ok"></span>Illustrative saving: '+usd(r.q[0][1])+' against '+usd(r.before)+' paid before, a difference of <b>'+usd(r.before-r.q[0][1])+'</b>.</div></div>';}
+ h+='</div></div>';
+ h+='<div class="grid g2" style="margin-top:14px"><div class="card flat"><h3>A fair comparison</h3><p class="small">Sumco, the group’s supply company, and Batia Maintenance compete like any other supplier: same scoring, separate books. They are marked as affiliated in every comparison and win only when they are the best offer.</p></div>'+impact('Managed purchasing for clients, at a fixed monthly fee: 20 clients at $1,800 on average, $36K of new revenue per month.')+'</div>';
+ return h;
+}
+
+/* ---------- Ledger ---------- */
+var LED=[['Altavista Retail (312 stores)',182000,159400,3600,'C'],['Sierra Clara Medical Center',61300,54900,1800,'B'],['Hotel Bahía Coral',38200,34100,1800,'B'],['Meridiano Corporate Tower',24600,21500,1800,'B'],['Grupo Automotriz Lince',12900,11700,900,'A']];
+var LAST=[['Paper towels, monthly',1240,1050,'Previous supplier invoice, March'],['Restroom soap',310,262,'Previous supplier invoice, April'],['Printer toner',520,455,'Client purchase order, February'],['Entrance mat replacement',380,340,'Quote on file from the previous supplier']];
+function vLedger(){
+ var extra=Object.keys(REQ).filter(function(k){return S.rq[k]===4&&REQ[k].who.indexOf('Meridiano')>=0;}).map(function(k){var r=REQ[k];return [r.text.split('.')[0].split(',')[0],r.before,r.q[0][1],'Recorded today from the Request Desk'];});
+ var rows=extra.concat(LAST),h='<div class="role"><h2>Savings Ledger</h2><span class="who">What each client paid before, what they pay now, and the proof</span></div>';
+ var tb=0,tn=0,tf=0;LED.forEach(function(l){tb+=l[1];tn+=l[2];tf+=l[3];});
+ h+='<div class="card"><div class="row"><h2>This month, by client</h2><span class="small muted">Showing 5 of 20 clients</span></div><div class="tbl"><table><tr><th>Client</th><th class="r">Paid before</th><th class="r">Paid now</th><th class="r">Saving</th><th class="r">Fee</th><th class="r">Net benefit</th></tr>'+LED.map(function(l){return '<tr><td><b>'+l[0]+'</b> <span class="pill">Band '+l[4]+'</span></td><td class="r">'+usd(l[1])+'</td><td class="r">'+usd(l[2])+'</td><td class="r" style="color:var(--good)"><b>'+usd(l[1]-l[2])+'</b></td><td class="r">'+usd(l[3])+'</td><td class="r"><b>'+usd(l[1]-l[2]-l[3])+'</b></td></tr>';}).join('')+'<tr><td><b>Total</b></td><td class="r"><b>'+usd(tb)+'</b></td><td class="r"><b>'+usd(tn)+'</b></td><td class="r"><b>'+usd(tb-tn)+'</b></td><td class="r"><b>'+usd(tf)+'</b></td><td class="r"><b>'+usd(tb-tn-tf)+'</b></td></tr></table></div><p class="small muted">The client sees this same ledger. Every line opens to its evidence.</p></div>';
+ h+='<div class="grid g2" style="margin-top:14px"><div class="card"><h2>Meridiano Corporate Tower: latest purchases</h2><div class="tbl"><table><tr><th>Purchase</th><th class="r">Before</th><th class="r">Now</th><th>Evidence of the old price</th></tr>'+rows.map(function(l){return '<tr><td>'+l[0]+'</td><td class="r">'+usd(l[1])+'</td><td class="r">'+usd(l[2])+'</td><td class="small">'+l[3]+'</td></tr>';}).join('')+'</table></div>'+(extra.length?'':'<p class="small muted">Complete a request in the Request Desk to see it recorded here.</p>')+'</div>';
+ h+='<div class="grid"><div class="card"><h2>A fixed fee, by band</h2><div class="tbl"><table><tr><th>Band</th><th class="r">Requests</th><th class="r">Locations</th><th class="r">Users</th><th class="r">Monthly fee</th></tr><tr><td>A</td><td class="r">Up to 50</td><td class="r">5</td><td class="r">300</td><td class="r">$900</td></tr><tr><td>B</td><td class="r">Up to 150</td><td class="r">15</td><td class="r">1,000</td><td class="r">$1,800</td></tr><tr><td>C</td><td class="r">Up to 400</td><td class="r">40</td><td class="r">3,000</td><td class="r">$3,600</td></tr></table></div><div class="stack" style="gap:4px"><div class="row small"><span>Meridiano, Band B: requests used this month</span><span class="num"><b>96 of 150</b></span></div><div class="prog"><i style="width:64%"></i></div></div><p class="small muted">Not a percentage of the spend: the fee does not grow when the client buys more, so the incentive is to save.</p></div></div></div>';
+ return h;
+}
+
+/* ---------- Supply map ---------- */
+var OUT=[['o1','Sierra Clara Medical Center, Emergency Wing','Hand soap','2 days'],['o2','Plaza Citlali Shopping Center, Food Court','Trash liners, large','3 days'],['o3','Altavista Retail, Store 214','Paper towels','4 days'],['o4','Meridiano Corporate Tower, 2nd floor','Toilet paper','5 days']];
+var ABN=[['a1','Altavista Retail, Store 88','Paper towels at 2.3 times the use of stores the same size','Open rolls with no dispenser. Controlled dispensers proposed.'],['a2','Nortek Logistics Park, Dock 2','Floor cleaner at 1.8 times the standard','Concentrate poured without measuring. Dosing station proposed.'],['a3','Hotel Bahía Coral, Tower B','Trash liners at 1.6 times the standard, with no change in occupancy','Stock leaving the site. Storeroom count requested.']];
+function vMap(){
+ var h='<div class="role"><h2>Supply Map</h2><span class="who">Iván Duarte, Supplies · 2,300 sites</span></div>';
+ h+=kpis([['46','Sites that will run out of a product in 7 days'],['31','Sites with abnormal consumption'],['310','Restroom machines reporting their level'],['99.1%','Sites fully stocked today']]);
+ h+='<div class="grid g2" style="margin-top:14px"><div class="card"><div class="row"><h2>Will run out first</h2><span class="pill ariah">Forecast</span></div><div class="list">'+OUT.map(function(o){return '<div class="item sev-warn'+(S.stock[o[0]]?' done':'')+'"><div class="row"><b>'+o[1]+'</b><span class="pill warn num">'+o[3]+' left</span></div><div class="small">'+o[2]+'</div><div class="did"><b>Action taken:</b> added to Thursday’s consolidated order for that route.</div>'+(S.stock[o[0]]?done('Confirmed'):btn('stock',o[0],'Confirm'))+'</div>';}).join('')+'</div></div>';
+ h+='<div class="card"><h2>Consumption that does not fit</h2><p class="small muted">Compared with sites of the same size and use.</p><div class="list">'+ABN.map(function(a){return '<div class="item sev-crit'+(S.abn[a[0]]?' done':'')+'"><div><b>'+a[1]+'</b><div class="small">'+a[2]+'.</div></div><div class="did"><b>Likely cause:</b> '+a[3]+'</div>'+(S.abn[a[0]]?done('Review assigned to the supervisor'):btn('abn',a[0],'Assign review'))+'</div>';}).join('')+'</div></div></div>';
+ h+='<div class="grid g2" style="margin-top:14px"><div class="card"><h2>Count the storeroom from a photo</h2><p class="small">The cleaner photographs the shelves. No counting sheet.</p>'+(S.count?'<div class="tbl"><table><tr><th>Product</th><th class="r">In the photo</th><th class="r">In the system</th></tr><tr><td>Toilet paper, cases</td><td class="r">14</td><td class="r">14</td></tr><tr><td>Hand soap, liters</td><td class="r">22</td><td class="r">22</td></tr><tr><td>Trash liners, boxes</td><td class="r" style="color:var(--crit)"><b>6</b></td><td class="r">11</td></tr><tr><td>Floor cleaner, liters</td><td class="r">18</td><td class="r">18</td></tr></table></div><div class="did"><b>Found:</b> 5 boxes of liners missing. Flagged with the site’s consumption review.</div><p class="small muted">The photo count is simulated in this demonstration.</p>':btn('count','x','Count from the photo','ar'))+'</div>';
+ h+='<div class="card"><h2>Use against the standard</h2><p class="small muted">Meridiano Corporate Tower, per building user per month.</p><div class="tbl"><table><tr><th>Product</th><th class="r">Standard</th><th class="r">Actual</th></tr><tr><td>Toilet paper, rolls</td><td class="r">2.4</td><td class="r">2.5</td></tr><tr><td>Paper towels, meters</td><td class="r">38</td><td class="r" style="color:var(--crit)"><b>47</b></td></tr><tr><td>Hand soap, milliliters</td><td class="r">210</td><td class="r">198</td></tr></table></div><p class="small muted">The standard comes from every building of the same type among 2,300 sites.</p></div></div>';
+ return h;
+}
+
+/* ---------- Purchasing ---------- */
+var SUB=[['s1','Multi-surface cleaner, brand name','A concentrate with an equivalent specification, to be validated before any change',14,true],['s2','Trash liners, 60 liters','Same gauge from a second manufacturer',9,true],['s3','Disinfectant at Sierra Clara Medical Center','The contract requires a hospital-grade product by name',0,false]];
+function vBuy(){
+ var h='<div class="role"><h2>Smart Purchasing</h2><span class="who">Buying for every site as one buyer</span></div>';
+ h+='<div class="grid g2"><div class="card"><div class="row"><h2>Thursday’s order, Mexico City Metro</h2><span class="pill">Illustrative scenario</span></div><div class="tbl"><table><tr><td>Sites supplied</td><td class="r">38</td></tr><tr><td>Deliveries, before</td><td class="r">38</td></tr><tr><td>Deliveries, consolidated by route</td><td class="r"><b>3</b></td></tr><tr><td>Sites supplied on the supervisor’s own visit</td><td class="r">9</td></tr><tr><td>Illustrative freight difference this week</td><td class="r"><b>$1,260</b></td></tr></table></div><p class="small muted">Built from the stock forecast, not from each site’s request.</p></div>';
+ h+='<div class="card"><h2>Substitutions</h2><p class="small muted">Equal performance at a lower cost, only where the contract allows it.</p><div class="list">'+SUB.map(function(s){return '<div class="item sev-'+(s[4]?'ariah':'crit')+'"><div><b>'+s[1]+'</b><div class="small">'+s[2]+'.</div></div>'+(s[4]?'<div class="row"><span class="pill ok num">'+s[3]+'% lower cost</span>'+(S.sub[s[0]]?done('Approval recorded (simulated)'):btn('sub',s[0],'Approve the substitution'))+'</div>':'<span class="pill crit" style="justify-self:start">Blocked by the contract: no substitution</span>')+'</div>';}).join('')+'</div></div></div>';
+ h+='<div class="grid g2" style="margin-top:14px"><div class="card"><div class="row"><h2>Buy ahead</h2><span class="pill ariah">Forecast</span></div><div class="item sev-warn"><div><b>Paper: prices up 6% in 30 days and still rising</b><div class="small">Supplier lists and the pulp index point to another increase next month.</div></div><div class="did"><b>Proposed:</b> buy 8 weeks of paper now at the current price. Illustrative saving: $7,400.</div>'+(S.buy?done('Approval recorded (simulated). No order was placed'):btn('buy','x','Approve the purchase'))+'</div></div>';
+ h+='<div class="card"><h2>Volume and terms</h2><div class="check"><div><span class="dot ar"></span>Paper for all sites negotiated as one volume: 41,000 cases a quarter.</div><div><span class="dot ar"></span>Two suppliers on consignment: stock sits at the site and is paid for when used.</div><div><span class="dot ar"></span>Concentrate use is 31% above the standard at 64 sites. Dosing stations stop pouring by eye.</div><div><span class="dot ar"></span>Each new contract gets its starting kit sized from the contract scope.</div></div></div></div>';
+ h+='<div style="margin-top:14px">'+impact('Consolidated orders, substitutions, volume buying and controlled dosing cut Batia’s own supply spend by 12%: $29K per month on an assumed $240K.')+'</div>';
+ return h;
+}
+
+/* ---------- Suppliers ---------- */
+var SUP=[['Sumco','Group company · cleaning supplies, pantry, parts',94,97,2,'54% of orders won'],['Papelera del Bajío','Paper',96,95,1,'18%'],['Químicos Atlas','Chemicals',101,92,4,'11%'],['Proveedora Lumen','Electrical and lighting',103,96,1,'8%'],['Uniformes Zenda','Uniforms',107,98,0,'6%'],['Ferre-Industrial del Valle','Hardware',109,81,7,'3%']];
+function vSup(){
+ var h='<div class="role"><h2>Supplier Scorecard</h2><span class="who">Every supplier measured the same way</span></div>';
+ h+='<div class="card"><div class="tbl"><table><tr><th>Supplier</th><th class="r">Price index</th><th class="r">On time</th><th class="r">Quality claims</th><th>Share</th><th></th></tr>'+SUP.map(function(s,i){var bad=s[3]<90;return '<tr><td><b>'+s[0]+'</b><div class="small muted">'+s[1]+'</div></td><td class="r">'+s[2]+'</td><td class="r" style="color:var(--'+(bad?'crit':'good')+')"><b>'+s[3]+'%</b></td><td class="r">'+s[4]+'</td><td class="small">'+s[5]+'</td><td>'+(bad?(S.watch[i]?'<span class="pill warn">On watch</span>':'<button class="btn sm" data-a="watch" data-id="'+i+'">Put on watch</button>'):'')+'</td></tr>';}).join('')+'</table></div><p class="small muted">Price index: 100 is the market average for the same basket. Sumco is scored by the same rules and keeps separate books.</p></div>';
+ h+='<div class="grid g2" style="margin-top:14px"><div class="card"><h2>Chemicals, ready for an inspection</h2><div class="check"><div><span class="dot ok"></span>Safety data sheets on file: 98% of products in use.</div><div><span class="dot ok"></span>Labels checked at 2,300 sites in the monthly storeroom photo.</div><div><span class="dot warn"></span>14 lots expire in the next 30 days.</div></div>'+(S.rot?done('Lots moved to the sites that use them fastest'):btn('rot','x','Rotate the stock'))+'</div>';
+ h+='<div class="card"><h2>Robot parts and consumables</h2><div class="tbl"><table><tr><th>Part</th><th class="r">In stock</th><th class="r">Minimum</th></tr><tr><td>Scrubber brushes</td><td class="r" style="color:var(--crit)"><b>5</b></td><td class="r">8</td></tr><tr><td>Squeegee blades</td><td class="r">12</td><td class="r">8</td></tr><tr><td>Filters</td><td class="r" style="color:var(--crit)"><b>3</b></td><td class="r">6</td></tr></table></div>'+(S.parts?done('Reordered before any robot stops'):btn('parts','x','Reorder the two parts'))+'<p class="small muted">Robots are third-party equipment operated by Grupo Batia.</p></div></div>';
+ return h;
+}
+
+/* ---------- Service ---------- */
+function vSvc(){
+ var s=S.sim,rev=s.u*s.fee,cost=s.u*1.55*(1+s.v/100),m=rev-cost;
+ var h='<div class="role"><h2>Supplies as a Service</h2><span class="who">The client pays per building user. Batia supplies everything.</span></div>';
+ h+='<div class="grid g2"><div class="card"><h2>Simulator: Meridiano Corporate Tower</h2><div class="field"><label for="su">Building users: <b>'+s.u.toLocaleString('en-US')+'</b></label><input id="su" type="range" min="300" max="3000" step="50" value="'+s.u+'" data-i="u"></div><div class="field"><label for="sf">Fee per user per month ($)</label><input id="sf" type="number" min="1" max="5" step="0.05" value="'+s.fee+'" data-i="fee"></div><div class="field"><label for="sv">Real consumption against expected: <b>'+(s.v>0?'+':'')+s.v+'%</b></label><input id="sv" type="range" min="-20" max="40" step="5" value="'+s.v+'" data-i="v"></div><div class="tbl"><table><tr><td>Monthly fee from the client</td><td class="r">'+usd(rev)+'</td></tr><tr><td>Cost of supplies</td><td class="r">'+usd(cost)+'</td></tr><tr><td><b>Margin</b></td><td class="r" style="color:var(--'+(m<0?'crit':'good')+')"><b>'+usd(m)+' ('+(m<0?'−':'')+Math.abs(m/rev*100).toFixed(0)+'%)</b></td></tr></table></div><p class="small muted">Expected cost: $1.55 per user, a planning assumption. If the building uses less, the difference is margin. If it uses more, Batia absorbs it: the consumption controls are what make this safe.</p></div>';
+ h+='<div class="grid"><div class="card"><div class="row"><h2>Environmental report for the client</h2><span class="small muted">This quarter</span></div><div class="check"><div><span class="dot ok"></span>Plastic avoided with refills: 212 kg (illustrative).</div><div><span class="dot ok"></span>Products with an environmental certification: 96%.</div><div><span class="dot ok"></span>Paper from certified sources: 100%.</div><div><span class="dot ok"></span>Chemical use per square meter: 18% below buildings of the same type.</div></div>'+(S.rep?done('Sent to the client in this demo'):btn('rep','x','Send the report'))+'</div>';
+ h+='<div class="card flat"><div class="row"><h3>Group concentrates</h3><span class="pill">Planned</span></div><p class="small">Own-label concentrates with dosing stations: less freight, less plastic, more margin.</p></div><div class="card flat"><div class="row"><h3>Storeroom with a digital lock</h3><span class="pill">Next phase</span></div><p class="small">The cleaner scans to take supplies, so every item has a name on it. Requires locks not included in the first rollout.</p></div></div></div>';
+ h+='<div style="margin-top:14px">'+impact('Consumables sold to clients, per user or per order: $40K of new revenue per month.')+'</div>';
+ return h;
+}
+
+/* ---------- Impact ---------- */
+function vImpact(){
+ var rows=[['Batia’s own supplies','Consolidated orders, substitutions, volume buying, controlled dosing','$240K a month, cut by 12%','$29K saved a month'],['Managed purchasing','Clients send their non-core purchases for a fixed fee','20 clients at $1,800 on average','$36K of new revenue a month'],['Consumables for clients','Paper, soap and liners supplied and billed to the client','About 1 in 10 clients, growing with each renewal','$40K of new revenue a month']];
+ var h='<div class="role"><h2>Projected Impact</h2><span class="who">Model projection built on planning assumptions</span></div>';
+ h+='<div class="grid g3"><div class="kpi"><span class="v">$76K</span><span class="l">Projected new revenue per month</span></div><div class="kpi"><span class="v">$29K</span><span class="l">Projected savings per month</span></div><div class="kpi"><span class="v">$1.3M</span><span class="l">Projected per year</span></div></div>';
+ h+='<div class="card" style="margin-top:14px"><h2>Where it comes from</h2><div class="tbl"><table><tr><th>Lever</th><th>What changes</th><th>Planning assumption</th><th>Projection</th></tr>'+rows.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td><b>'+r[3]+'</b></td></tr>';}).join('')+'</table></div><p class="small muted">Model projections at full adoption, in US dollars. The margin Sumco earns as a supplier stays in the group and is not counted here. All baselines are planning assumptions to be replaced with Grupo Batia actuals; they are targets, not results to date.</p></div>';
+ h+='<div class="grid g3" style="margin-top:14px">'+[['One request','The client sends any non-core purchase. Quoting, buying, delivery and reconciliation happen without them.'],['One proof','A ledger of what was paid before and what is paid now, open to the client, with a fee that does not grow with the spend.'],['One buyer','2,300 sites forecast, stocked and bought for as a single volume, with the group’s own supplier competing fairly.']].map(function(c){return '<div class="card"><span class="pill ariah" style="justify-self:start">'+c[0]+'</span><p>'+c[1]+'</p></div>';}).join('')+'</div>';
+ return h;
+}
+
+var VIEWS={'request-desk':vDesk,savings:vLedger,'supply-map':vMap,purchasing:vBuy,suppliers:vSup,service:vSvc,impact:vImpact};
+function route(){var r=(location.hash||'').replace('#','');return VIEWS[r]?r:'request-desk';}
+function render(){
+ var r=route();
+ $('#nav').innerHTML=ROUTES.map(function(x){return '<a href="#'+x[0]+'" class="'+(x[0]===r?'on':'')+'"'+(x[0]===r?' aria-current="page"':'')+'>'+x[1]+'</a>';}).join('');
+ $('#view').innerHTML=VIEWS[r]();
+}
+function flag(k){return function(d){S[k][d.id]=true;};}
+var A={
+ sel:function(d){S.sel=d.id;},step:function(){S.rq[S.sel]=Math.min(4,S.rq[S.sel]+1);},
+ stock:flag('stock'),abn:flag('abn'),sub:flag('sub'),watch:flag('watch'),
+ count:function(){S.count=true;},buy:function(){S.buy=true;},rot:function(){S.rot=true;},parts:function(){S.parts=true;},rep:function(){S.rep=true;}
+};
+document.addEventListener('click',function(e){var t=e.target.closest('[data-a]');if(!t||t.disabled){return;}var f=A[t.dataset.a];if(f){f(t.dataset);render();}});
+document.addEventListener('change',function(e){var t=e.target,k=t.dataset&&t.dataset.i;if(!k){return;}
+ if(k==='u'){S.sim.u=+t.value;}else if(k==='fee'){S.sim.fee=Math.max(1,Math.min(5,+t.value||2.1));}else if(k==='v'){S.sim.v=+t.value;}
+ render();
+});
+window.addEventListener('hashchange',function(){render();window.scrollTo(0,0);});
+var _render=render;render=function(){_render();var n=document.querySelector('#nav'),a=n&&n.querySelector&&n.querySelector('a.on');if(a){n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2;}};
+render();
+})();
+</script>
+</body>
+</html>
